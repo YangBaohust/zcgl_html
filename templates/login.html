@@ -1,19 +1,85 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>资产管理 - 登录</title>
+    <link rel="stylesheet" href="../static/css/font-awesome.css">
     <link rel="stylesheet" href="../static/css/login.css">
 </head>
 <body class="login-bg">
     <div class="login-content">
-        <div class="login-title">某某有限公司资产管理登录</div>
-        <form action="" method="post">
-            <input class="login-input topline" type="text" name="username" placeholder="用户名">
-            <input class="login-input" type="text" name="password" placeholder="密码">
-            <!--<div class="error">账号密码错误！</div>-->
-            <input class="login-input login-submit" type="submit">
+        <div class="login-title">
+            <i class="fa fa-cubes" aria-hidden="true"></i>
+            某某有限公司资产管理
+        </div>
+        <form action="" method="post" id="loginForm" onsubmit="return validateLogin()">
+            <div class="form-group">
+                <i class="fa fa-user" aria-hidden="true"></i>
+                <input type="text" name="username" placeholder="请输入用户名" autocomplete="off"/>
+            </div>
+            <div class="form-group">
+                <i class="fa fa-lock" aria-hidden="true"></i>
+                <input type="password" name="password" placeholder="请输入密码"/>
+            </div>
+            <div class="error" id="login-error">用户名或密码错误</div>
+            <button type="submit" class="login-submit">
+                <span>登 录</span>
+                <i class="fa fa-arrow-right" aria-hidden="true"></i>
+            </button>
         </form>
     </div>
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-spinner"></div>
+    </div>
+    <div class="toast" id="toast"></div>
+    <script>
+        function validateLogin() {
+            var username = document.querySelector('input[name="username"]').value;
+            var password = document.querySelector('input[name="password"]').value;
+            var errorEl = document.getElementById('login-error');
+
+            if (!username || username.trim() === '') {
+                errorEl.textContent = '请输入用户名';
+                errorEl.classList.add('show');
+                return false;
+            }
+
+            if (!password || password.trim() === '') {
+                errorEl.textContent = '请输入密码';
+                errorEl.classList.add('show');
+                return false;
+            }
+
+            errorEl.classList.remove('show');
+            showLoading();
+            setTimeout(function() {
+                hideLoading();
+                showToast('登录成功', 'success');
+                setTimeout(function() {
+                    location.href = "index.html";
+                }, 1000);
+            }, 1000);
+
+            return false;
+        }
+
+        function showToast(message, type) {
+            var toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.className = 'toast ' + type + ' show';
+            setTimeout(function() {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        function showLoading() {
+            document.getElementById('loadingOverlay').classList.add('show');
+        }
+
+        function hideLoading() {
+            document.getElementById('loadingOverlay').classList.remove('show');
+        }
+    </script>
 </body>
 </html>

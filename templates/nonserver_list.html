@@ -1,10 +1,11 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>资产管理 - 非服务器</title>
     <link rel="stylesheet" href="../static/css/font-awesome.css">
-    <link rel="stylesheet" href="../static/css/server-list.css">
+    <link rel="stylesheet" href="../static/css/common.css">
 </head>
 <body>
     <div class="nav">
@@ -32,16 +33,16 @@
         <div class="content">
             <p>非服务器资产列表</p>
             <div class="form-class">
-                <form>
-                    <input class="form-text" type="text" placeholder="搜索..."/>
+                <form action="" method="get">
+                    <input class="form-text" type="text" name="search" value="" placeholder="搜索..."/>
                     <button class="form-submit" type="submit">
                         <i class='fa fa-search' aria-hidden='true'></i>
                     </button>
                 </form>
             </div>
             <button class="button-insert" id="btn_server_add">添加资产</button>
-            <button class="button-insert" id="btn_export_list">导出列表</button>
-            <br/><br/>
+            <button class="button-insert secondary" id="btn_export_list">导出列表</button>
+            <div style="clear:both"></div>
             <table class="table-list">
                 <thead>
                     <tr>
@@ -56,12 +57,13 @@
                         <th>管理人员</th>
                         <th>所在网络</th>
                         <th>备注</th>
+                        <th>操作</th>
                     </tr>
                 </thead>
                 <tbody>
                 <tr>
-                    <td><a href="nonserver_detail.html">1</a></td>
-                    <td>笔记本</td>
+                    <td>1</td>
+                    <td><a href="nonserver_detail.html">笔记本</a></td>
                     <td>办公用</td>
                     <td>Lenovo</td>
                     <td>Thinkpad X250</td>
@@ -71,13 +73,68 @@
                     <td>徐文璐</td>
                     <td>办公</td>
                     <td>...</td>
+                    <td>
+                        <a href="nonserver_detail.html">编辑</a>
+                        <a href="#" onclick="showDeleteConfirm()">删除</a>
+                    </td>
                 </tr>
-            </tbody>
+                <tr>
+                    <td>2</td>
+                    <td><a href="#">台式机</a></td>
+                    <td>开发用</td>
+                    <td>Dell</td>
+                    <td>OptiPlex 7060</td>
+                    <td>PC-06V3AY</td>
+                    <td>I7/16G/1T</td>
+                    <td>信息技术部</td>
+                    <td>李日天</td>
+                    <td>生产</td>
+                    <td>...</td>
+                    <td>
+                        <a href="nonserver_detail.html">编辑</a>
+                        <a href="#" onclick="showDeleteConfirm()">删除</a>
+                    </td>
+                </tr>
+                <tr>
+                    <td>3</td>
+                    <td><a href="#">电话机</a></td>
+                    <td>办公用</td>
+                    <td>华为</td>
+                    <td>eSpace 7950</td>
+                    <td>TEL-001</td>
+                    <td>-</td>
+                    <td>综合管理部</td>
+                    <td>张三</td>
+                    <td>办公</td>
+                    <td>...</td>
+                    <td>
+                        <a href="nonserver_detail.html">编辑</a>
+                        <a href="#" onclick="showDeleteConfirm()">删除</a>
+                    </td>
+                </tr>
+                <tr>
+                    <td>4</td>
+                    <td><a href="#">摄像头</a></td>
+                    <td>监控用</td>
+                    <td>海康威视</td>
+                    <td>DS-2CD2T45</td>
+                    <td>CAM-001</td>
+                    <td>400万像素</td>
+                    <td>安全管理部</td>
+                    <td>王五</td>
+                    <td>办公</td>
+                    <td>...</td>
+                    <td>
+                        <a href="nonserver_detail.html">编辑</a>
+                        <a href="#" onclick="showDeleteConfirm()">删除</a>
+                    </td>
+                </tr>
+                </tbody>
             </table>
             <div class="page">
                 <ul class="pagination">
                     <li><a href="#">&laquo;</a></li>
-                    <li><a href="#">1</a></li>
+                    <li class="active"><a href="#">1</a></li>
                     <li><a href="#">2</a></li>
                     <li><a href="#">3</a></li>
                     <li><a href="#">4</a></li>
@@ -95,9 +152,72 @@
 
         var btn_export_list = document.getElementById("btn_export_list");
         btn_export_list.onclick = function() {
-            window.open("../static/source/nonserver_list.xlsx");
+            showToast('正在导出列表...', 'info');
+            setTimeout(function() {
+                window.open("../static/source/nonserver_list.xlsx");
+                showToast('导出成功', 'success');
+            }, 1000);
+        };
+
+        function showDeleteConfirm() {
+            showModal('确认删除', '确定要删除这条记录吗？此操作不可恢复。', function() {
+                showToast('删除成功', 'success');
+            });
         }
     </script>
-    <!--<script src="../static/js/nonserver.js"></script>-->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-spinner"></div>
+    </div>
+    <div class="toast" id="toast"></div>
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal">
+            <div class="modal-header" id="modalTitle">提示</div>
+            <div class="modal-body" id="modalBody">确定要执行此操作吗？</div>
+            <div class="modal-footer">
+                <button class="modal-btn modal-btn-default" onclick="hideModal()">取消</button>
+                <button class="modal-btn modal-btn-primary" id="modalConfirm">确定</button>
+            </div>
+        </div>
+    </div>
+    <script>
+        function showToast(message, type) {
+            var toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.className = 'toast ' + type + ' show';
+            setTimeout(function() {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        function showModal(title, content, onConfirm) {
+            var overlay = document.getElementById('modalOverlay');
+            var titleEl = document.getElementById('modalTitle');
+            var bodyEl = document.getElementById('modalBody');
+            var confirmBtn = document.getElementById('modalConfirm');
+
+            titleEl.textContent = title;
+            bodyEl.textContent = content;
+            overlay.classList.add('show');
+
+            confirmBtn.onclick = function() {
+                hideModal();
+                if (onConfirm) {
+                    onConfirm();
+                }
+            };
+        }
+
+        function hideModal() {
+            document.getElementById('modalOverlay').classList.remove('show');
+        }
+
+        function showLoading() {
+            document.getElementById('loadingOverlay').classList.add('show');
+        }
+
+        function hideLoading() {
+            document.getElementById('loadingOverlay').classList.remove('show');
+        }
+    </script>
 </body>
 </html>

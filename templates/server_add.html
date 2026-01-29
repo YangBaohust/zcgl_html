@@ -2,10 +2,10 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>资产管理 - 添加生产服务器</title>
     <link rel="stylesheet" href="../static/css/font-awesome.css">
-    <link rel="stylesheet" href="../static/css/server-list.css">
-    <link rel="stylesheet" href="../static/css/server-add.css">
+    <link rel="stylesheet" href="../static/css/common.css">
 </head>
 <body>
     <div class="nav">
@@ -31,57 +31,163 @@
     </div>
     <div class="wrapper">
         <div class="content">
-            <p class="content-note1">添加生产服务器</p>
-            <p class="content-note2">标注为*为必填项</p>
-            <div style="clear:both"></div>
-            <form class="form-table" action="" method="post">
-                <div class="form-list">
-                    <span>*IP地址</span><input type="text" name="ipaddress"/>
+            <p>添加生产服务器</p>
+            <p style="font-size: 14px; color: #999; margin-top: -16px; margin-bottom: 24px; border: none; padding: 0;">标注为*为必填项</p>
+            <form class="form-table" action="" method="post" id="serverForm" onsubmit="return validateForm()">
+                <div class="form-list" id="ipaddress-group">
+                    <span class="required">IP地址</span>
+                    <input type="text" name="ipaddress" placeholder="请输入IP地址"/>
+                    <div class="error" id="ipaddress-error">请输入IP地址</div>
                 </div>
                 <div class="form-list">
-                    <span>资产类型</span><input type="text" name="zctype"/>
+                    <span>资产类型</span>
+                    <select name="zctype">
+                        <option value="">请选择资产类型</option>
+                        <option value="服务器">服务器</option>
+                        <option value="网关">网关</option>
+                        <option value="交换机">交换机</option>
+                    </select>
                 </div>
                 <div class="form-list">
-                    <span>功能描述</span><input type="text" name="desc"/>
+                    <span>功能描述</span>
+                    <input type="text" name="desc" placeholder="请输入功能描述"/>
                 </div>
                 <div class="form-list">
-                    <span>服务器类型</span><input type="text" name="servertype"/>
+                    <span>服务器类型</span>
+                    <select name="servertype">
+                        <option value="">请选择服务器类型</option>
+                        <option value="Linux">Linux</option>
+                        <option value="Windows">Windows</option>
+                    </select>
                 </div>
                 <div class="form-list">
-                    <span>数据库类型</span><input type="text" name="dbtype"/>
+                    <span>数据库类型</span>
+                    <select name="dbtype">
+                        <option value="">请选择数据库类型</option>
+                        <option value="Oracle">Oracle</option>
+                        <option value="Mysql">Mysql</option>
+                        <option value="Sql Server">Sql Server</option>
+                    </select>
                 </div>
                 <div class="form-list">
-                    <span>设备品牌</span><input type="text" name="brand"/>
+                    <span>设备品牌</span>
+                    <input type="text" name="brand" placeholder="请输入设备品牌"/>
                 </div>
                 <div class="form-list">
-                    <span>设备型号</span><input type="text" name="zcmodel"/>
+                    <span>设备型号</span>
+                    <input type="text" name="zcmodel" placeholder="请输入设备型号"/>
                 </div>
                 <div class="form-list">
-                    <span>设备序号</span><input type="text" name="zcnumber"/>
+                    <span>设备序号</span>
+                    <input type="text" name="zcnumber" placeholder="请输入设备序号"/>
                 </div>
                 <div class="form-list">
-                    <span>设备配置</span><input type="text" name="zcpz"/>
+                    <span>设备配置</span>
+                    <input type="text" name="zcpz" placeholder="请输入设备配置"/>
                 </div>
                 <div class="form-list">
-                    <span>保修期</span><input type="text" name="guartime"/>
+                    <span>保修期</span>
+                    <input type="date" name="guartime"/>
                 </div>
                 <div class="form-list">
-                    <span>备注</span><input type="text" name="comment"/>
+                    <span>备注</span>
+                    <textarea name="comment" placeholder="请输入备注信息"></textarea>
                 </div>
-                <!--<div class="error">输入有误，请检查！</div>-->
                 <div style="clear:both"></div>
                 <div class="form-list">
-                    <input class="form-button" type="submit"/>
+                    <input class="form-button" type="submit" value="保存"/>
                 </div>
                 <div class="form-list">
-                     <button class="form-button" type="button" onclick="btn_cancel()">取消</button>
+                     <button class="form-button form-button-cancel" type="button" onclick="btn_cancel()">取消</button>
                 </div>
             </form>
         </div>
     </div>
     <script>
         function btn_cancel() {
-            location.href = "server_list.html";
+            showModal('确认取消', '确定要取消添加吗？未保存的内容将丢失。', function() {
+                location.href = "server_list.html";
+            });
+        }
+
+        function validateForm() {
+            var ipaddress = document.querySelector('input[name="ipaddress"]').value;
+            var ipaddressGroup = document.getElementById('ipaddress-group');
+            var ipaddressError = document.getElementById('ipaddress-error');
+
+            if (!ipaddress || ipaddress.trim() === '') {
+                ipaddressGroup.classList.add('error');
+                ipaddressError.classList.add('show');
+                return false;
+            }
+
+            ipaddressGroup.classList.remove('error');
+            ipaddressError.classList.remove('show');
+
+            showLoading();
+            setTimeout(function() {
+                hideLoading();
+                showToast('添加成功', 'success');
+                setTimeout(function() {
+                    location.href = "server_list.html";
+                }, 1000);
+            }, 1000);
+
+            return false;
+        }
+    </script>
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-spinner"></div>
+    </div>
+    <div class="toast" id="toast"></div>
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal">
+            <div class="modal-header" id="modalTitle">提示</div>
+            <div class="modal-body" id="modalBody">确定要执行此操作吗？</div>
+            <div class="modal-footer">
+                <button class="modal-btn modal-btn-default" onclick="hideModal()">取消</button>
+                <button class="modal-btn modal-btn-primary" id="modalConfirm">确定</button>
+            </div>
+        </div>
+    </div>
+    <script>
+        function showToast(message, type) {
+            var toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.className = 'toast ' + type + ' show';
+            setTimeout(function() {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        function showModal(title, content, onConfirm) {
+            var overlay = document.getElementById('modalOverlay');
+            var titleEl = document.getElementById('modalTitle');
+            var bodyEl = document.getElementById('modalBody');
+            var confirmBtn = document.getElementById('modalConfirm');
+
+            titleEl.textContent = title;
+            bodyEl.textContent = content;
+            overlay.classList.add('show');
+
+            confirmBtn.onclick = function() {
+                hideModal();
+                if (onConfirm) {
+                    onConfirm();
+                }
+            };
+        }
+
+        function hideModal() {
+            document.getElementById('modalOverlay').classList.remove('show');
+        }
+
+        function showLoading() {
+            document.getElementById('loadingOverlay').classList.add('show');
+        }
+
+        function hideLoading() {
+            document.getElementById('loadingOverlay').classList.remove('show');
         }
     </script>
     <!--<script src="../static/js/server.js"></script>-->

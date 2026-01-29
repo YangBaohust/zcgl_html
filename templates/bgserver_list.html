@@ -2,9 +2,10 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>资产管理 - 办公服务器</title>
     <link rel="stylesheet" href="../static/css/font-awesome.css">
-    <link rel="stylesheet" href="../static/css/server-list.css">
+    <link rel="stylesheet" href="../static/css/common.css">
 </head>
 <body>
     <div class="nav">
@@ -33,15 +34,15 @@
             <p>办公服务器列表</p>
             <div class="form-class">
                 <form action="" method="get">
-                    <input class="form-text" type="text" placeholder="搜索..."/>
+                    <input class="form-text" type="text" name="search" value="" placeholder="搜索..."/>
                     <button class="form-submit" type="submit">
                         <i class='fa fa-search' aria-hidden='true'></i>
                     </button>
                 </form>
             </div>
             <button class="button-insert" id="btn_server_add">添加服务器</button>
-            <button class="button-insert" id="btn_export_list">导出列表</button>
-            <br/><br/>
+            <button class="button-insert secondary" id="btn_export_list">导出列表</button>
+            <div style="clear:both"></div>
             <table class="table-list">
                 <thead>
                     <tr>
@@ -57,6 +58,7 @@
                         <th>设备配置</th>
                         <th>保修期</th>
                         <th>备注</th>
+                        <th>操作</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -73,6 +75,10 @@
                     <td>2Xeon/32G/300G</td>
                     <td>2020/8/24</td>
                     <td>闲置</td>
+                    <td>
+                        <a href="bgserver_detail.html">编辑</a>
+                        <a href="#" onclick="showDeleteConfirm()">删除</a>
+                    </td>
                 </tr>
                 <tr>
                     <td>2</td>
@@ -87,6 +93,10 @@
                     <td>2Xeon/32G/300G</td>
                     <td>2020/8/24</td>
                     <td>闲置</td>
+                    <td>
+                        <a href="bgserver_detail.html">编辑</a>
+                        <a href="#" onclick="showDeleteConfirm()">删除</a>
+                    </td>
                 </tr>
                 <tr>
                     <td>3</td>
@@ -101,6 +111,10 @@
                     <td>2Xeon/32G/300G</td>
                     <td>2020/8/24</td>
                     <td>闲置</td>
+                    <td>
+                        <a href="bgserver_detail.html">编辑</a>
+                        <a href="#" onclick="showDeleteConfirm()">删除</a>
+                    </td>
                 </tr>
                 <tr>
                     <td>4</td>
@@ -115,6 +129,10 @@
                     <td>2Xeon/32G/300G</td>
                     <td>2020/8/24</td>
                     <td>闲置</td>
+                    <td>
+                        <a href="bgserver_detail.html">编辑</a>
+                        <a href="#" onclick="showDeleteConfirm()">删除</a>
+                    </td>
                 </tr>
                 <tr>
                     <td>5</td>
@@ -129,6 +147,10 @@
                     <td>2Xeon/32G/300G</td>
                     <td>2020/8/24</td>
                     <td>闲置</td>
+                    <td>
+                        <a href="bgserver_detail.html">编辑</a>
+                        <a href="#" onclick="showDeleteConfirm()">删除</a>
+                    </td>
                 </tr>
                 <tr>
                     <td>6</td>
@@ -143,97 +165,17 @@
                     <td>2Xeon/32G/300G</td>
                     <td>2020/8/24</td>
                     <td>闲置</td>
+                    <td>
+                        <a href="bgserver_detail.html">编辑</a>
+                        <a href="#" onclick="showDeleteConfirm()">删除</a>
+                    </td>
                 </tr>
-                <tr>
-                    <td>1</td>
-                    <td><a href="#">192.168.0.1</a></td>
-                    <td>服务器</td>
-                    <td>fadb数据库</td>
-                    <td>Linux</td>
-                    <td>Oracle</td>
-                    <td>HP</td>
-                    <td>ProLiant DL360</td>
-                    <td>6CU533V39X</td>
-                    <td>2Xeon/32G/300G</td>
-                    <td>2020/8/24</td>
-                    <td>闲置</td>
-                </tr>
-                <tr>
-                    <td>1</td>
-                    <td><a href="#">192.168.0.1</a></td>
-                    <td>服务器</td>
-                    <td>fadb数据库</td>
-                    <td>Linux</td>
-                    <td>Oracle</td>
-                    <td>HP</td>
-                    <td>ProLiant DL360</td>
-                    <td>6CU533V39X</td>
-                    <td>2Xeon/32G/300G</td>
-                    <td>2020/8/24</td>
-                    <td>闲置</td>
-                </tr>
-                <tr>
-                    <td>1</td>
-                    <td><a href="#">192.168.0.1</a></td>
-                    <td>服务器</td>
-                    <td>fadb数据库</td>
-                    <td>Linux</td>
-                    <td>Oracle</td>
-                    <td>HP</td>
-                    <td>ProLiant DL360</td>
-                    <td>6CU533V39X</td>
-                    <td>2Xeon/32G/300G</td>
-                    <td>2020/8/24</td>
-                    <td>闲置</td>
-                </tr>
-                <tr>
-                    <td>1</td>
-                    <td><a href="#">192.168.0.1</a></td>
-                    <td>服务器</td>
-                    <td>fadb数据库</td>
-                    <td>Linux</td>
-                    <td>Oracle</td>
-                    <td>HP</td>
-                    <td>ProLiant DL360</td>
-                    <td>6CU533V39X</td>
-                    <td>2Xeon/32G/300G</td>
-                    <td>2020/8/24</td>
-                    <td>闲置</td>
-                </tr>
-                <tr>
-                    <td>1</td>
-                    <td><a href="#">192.168.0.1</a></td>
-                    <td>服务器</td>
-                    <td>fadb数据库</td>
-                    <td>Linux</td>
-                    <td>Oracle</td>
-                    <td>HP</td>
-                    <td>ProLiant DL360</td>
-                    <td>6CU533V39X</td>
-                    <td>2Xeon/32G/300G</td>
-                    <td>2020/8/24</td>
-                    <td>闲置</td>
-                </tr>
-                <tr>
-                    <td>1</td>
-                    <td><a href="#">192.168.0.1</a></td>
-                    <td>服务器</td>
-                    <td>fadb数据库</td>
-                    <td>Linux</td>
-                    <td>Oracle</td>
-                    <td>HP</td>
-                    <td>ProLiant DL360</td>
-                    <td>6CU533V39X</td>
-                    <td>2Xeon/32G/300G</td>
-                    <td>2020/8/24</td>
-                    <td>闲置</td>
-                </tr>
-            </tbody>
+                </tbody>
             </table>
             <div class="page">
                 <ul class="pagination">
                     <li><a href="#">&laquo;</a></li>
-                    <li><a href="#">1</a></li>
+                    <li class="active"><a href="#">1</a></li>
                     <li><a href="#">2</a></li>
                     <li><a href="#">3</a></li>
                     <li><a href="#">4</a></li>
@@ -251,7 +193,71 @@
 
         var btn_export_list = document.getElementById("btn_export_list");
         btn_export_list.onclick = function() {
-            window.open("../static/source/bgserver_list.xlsx");
+            showToast('正在导出列表...', 'info');
+            setTimeout(function() {
+                window.open("../static/source/bgserver_list.xlsx");
+                showToast('导出成功', 'success');
+            }, 1000);
+        };
+
+        function showDeleteConfirm() {
+            showModal('确认删除', '确定要删除这条记录吗？此操作不可恢复。', function() {
+                showToast('删除成功', 'success');
+            });
+        }
+    </script>
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-spinner"></div>
+    </div>
+    <div class="toast" id="toast"></div>
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal">
+            <div class="modal-header" id="modalTitle">提示</div>
+            <div class="modal-body" id="modalBody">确定要执行此操作吗？</div>
+            <div class="modal-footer">
+                <button class="modal-btn modal-btn-default" onclick="hideModal()">取消</button>
+                <button class="modal-btn modal-btn-primary" id="modalConfirm">确定</button>
+            </div>
+        </div>
+    </div>
+    <script>
+        function showToast(message, type) {
+            var toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.className = 'toast ' + type + ' show';
+            setTimeout(function() {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        function showModal(title, content, onConfirm) {
+            var overlay = document.getElementById('modalOverlay');
+            var titleEl = document.getElementById('modalTitle');
+            var bodyEl = document.getElementById('modalBody');
+            var confirmBtn = document.getElementById('modalConfirm');
+
+            titleEl.textContent = title;
+            bodyEl.textContent = content;
+            overlay.classList.add('show');
+
+            confirmBtn.onclick = function() {
+                hideModal();
+                if (onConfirm) {
+                    onConfirm();
+                }
+            };
+        }
+
+        function hideModal() {
+            document.getElementById('modalOverlay').classList.remove('show');
+        }
+
+        function showLoading() {
+            document.getElementById('loadingOverlay').classList.add('show');
+        }
+
+        function hideLoading() {
+            document.getElementById('loadingOverlay').classList.remove('show');
         }
     </script>
     <!--<script src="../static/js/bgserver.js"></script>-->
