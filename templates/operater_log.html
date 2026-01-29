@@ -1,10 +1,11 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>资产管理 - 操作日志</title>
     <link rel="stylesheet" href="../static/css/font-awesome.css">
-    <link rel="stylesheet" href="../static/css/server-list.css">
+    <link rel="stylesheet" href="../static/css/common.css">
 </head>
 <body>
     <div class="nav">
@@ -32,14 +33,14 @@
         <div class="content">
             <p>操作日志</p>
             <div class="form-class">
-                <form>
-                    <input class="form-text" type="text" placeholder="搜索..."/>
+                <form action="" method="get">
+                    <input class="form-text" type="text" name="search" value="" placeholder="搜索..."/>
                     <button class="form-submit" type="submit">
                         <i class='fa fa-search' aria-hidden='true'></i>
                     </button>
                 </form>
             </div>
-            <br/><br/>
+            <div style="clear:both"></div>
             <table class="table-list">
                 <thead>
                     <tr>
@@ -54,30 +55,58 @@
                 <tr>
                     <td>1</td>
                     <td>李日天</td>
-                    <td>修改</td>
+                    <td><span class="badge badge-warning">修改</span></td>
                     <td>ip-10.10.10.10</td>
                     <td>2019-07-16 14:30</td>
                 </tr>
                 <tr>
                     <td>2</td>
                     <td>李日天</td>
-                    <td>增加</td>
+                    <td><span class="badge badge-success">增加</span></td>
                     <td>ip-10.10.10.12</td>
                     <td>2019-07-16 14:30</td>
                 </tr>
                 <tr>
                     <td>3</td>
                     <td>李日天</td>
-                    <td>删除</td>
+                    <td><span class="badge badge-danger">删除</span></td>
                     <td>ip-10.10.10.13</td>
                     <td>2019-07-16 14:30</td>
                 </tr>
-            </tbody>
+                <tr>
+                    <td>4</td>
+                    <td>张三</td>
+                    <td><span class="badge badge-success">增加</span></td>
+                    <td>笔记本-PC-06V3AX</td>
+                    <td>2019-07-17 09:15</td>
+                </tr>
+                <tr>
+                    <td>5</td>
+                    <td>王五</td>
+                    <td><span class="badge badge-warning">修改</span></td>
+                    <td>人员-张三</td>
+                    <td>2019-07-17 10:20</td>
+                </tr>
+                <tr>
+                    <td>6</td>
+                    <td>赵六</td>
+                    <td><span class="badge badge-danger">删除</span></td>
+                    <td>电话机-TEL-001</td>
+                    <td>2019-07-17 11:30</td>
+                </tr>
+                <tr>
+                    <td>7</td>
+                    <td>李日天</td>
+                    <td><span class="badge badge-info">查询</span></td>
+                    <td>服务器列表</td>
+                    <td>2019-07-17 14:00</td>
+                </tr>
+                </tbody>
             </table>
             <div class="page">
                 <ul class="pagination">
                     <li><a href="#">&laquo;</a></li>
-                    <li><a href="#">1</a></li>
+                    <li class="active"><a href="#">1</a></li>
                     <li><a href="#">2</a></li>
                     <li><a href="#">3</a></li>
                     <li><a href="#">4</a></li>
@@ -87,5 +116,59 @@
             </div>
         </div>
     </div>
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-spinner"></div>
+    </div>
+    <div class="toast" id="toast"></div>
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal">
+            <div class="modal-header" id="modalTitle">提示</div>
+            <div class="modal-body" id="modalBody">确定要执行此操作吗？</div>
+            <div class="modal-footer">
+                <button class="modal-btn modal-btn-default" onclick="hideModal()">取消</button>
+                <button class="modal-btn modal-btn-primary" id="modalConfirm">确定</button>
+            </div>
+        </div>
+    </div>
+    <script>
+        function showToast(message, type) {
+            var toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.className = 'toast ' + type + ' show';
+            setTimeout(function() {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        function showModal(title, content, onConfirm) {
+            var overlay = document.getElementById('modalOverlay');
+            var titleEl = document.getElementById('modalTitle');
+            var bodyEl = document.getElementById('modalBody');
+            var confirmBtn = document.getElementById('modalConfirm');
+
+            titleEl.textContent = title;
+            bodyEl.textContent = content;
+            overlay.classList.add('show');
+
+            confirmBtn.onclick = function() {
+                hideModal();
+                if (onConfirm) {
+                    onConfirm();
+                }
+            };
+        }
+
+        function hideModal() {
+            document.getElementById('modalOverlay').classList.remove('show');
+        }
+
+        function showLoading() {
+            document.getElementById('loadingOverlay').classList.add('show');
+        }
+
+        function hideLoading() {
+            document.getElementById('loadingOverlay').classList.remove('show');
+        }
+    </script>
 </body>
 </html>

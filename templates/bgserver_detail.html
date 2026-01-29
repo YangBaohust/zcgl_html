@@ -2,11 +2,10 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>资产管理 - 办公服务器详情</title>
     <link rel="stylesheet" href="../static/css/font-awesome.css">
-    <link rel="stylesheet" href="../static/css/server-list.css">
-    <link rel="stylesheet" href="../static/css/server-add.css">
-    <link rel="stylesheet" href="../static/css/server-detail.css">
+    <link rel="stylesheet" href="../static/css/common.css">
 </head>
 <body>
     <div class="nav">
@@ -32,64 +31,149 @@
     </div>
     <div class="wrapper">
         <div class="content">
-            <p class="content-note1">修改办公服务器</p>
-            <p class="content-note2">标注为*为必填项</p>
-            <div style="clear:both"></div>
-            <form class="form-table" action="" method="post">
-                <div class="form-list">
-                    <span>*IP地址</span><input type="text" name="ipaddress" value=""/>
+            <p>服务器详情</p>
+            
+            <div class="detail-section">
+                <div class="detail-section-title">基本信息</div>
+                <div class="detail-item">
+                    <div class="detail-label">IP地址</div>
+                    <div class="detail-value">12.168.0.1</div>
                 </div>
-                <div class="form-list">
-                    <span>资产类型</span><input type="text" name="zctype" value=""/>
+                <div class="detail-item">
+                    <div class="detail-label">资产类型</div>
+                    <div class="detail-value">服务器</div>
                 </div>
-                <div class="form-list">
-                    <span>功能描述</span><input type="text" name="desc" value=""/>
+                <div class="detail-item">
+                    <div class="detail-label">功能描述</div>
+                    <div class="detail-value">fadb数据库</div>
                 </div>
-                <div class="form-list">
-                    <span>服务器类型</span><input type="text" name="servertype" value=""/>
+            </div>
+
+            <div class="detail-section">
+                <div class="detail-section-title">服务器信息</div>
+                <div class="detail-item">
+                    <div class="detail-label">服务器类型</div>
+                    <div class="detail-value">Linux</div>
                 </div>
-                <div class="form-list">
-                    <span>数据库类型</span><input type="text" name="dbtype" value=""/>
+                <div class="detail-item">
+                    <div class="detail-label">数据库类型</div>
+                    <div class="detail-value">Oracle</div>
                 </div>
-                <div class="form-list">
-                    <span>设备品牌</span><input type="text" name="brand" value=""/>
+            </div>
+
+            <div class="detail-section">
+                <div class="detail-section-title">设备信息</div>
+                <div class="detail-item">
+                    <div class="detail-label">设备品牌</div>
+                    <div class="detail-value">HP</div>
                 </div>
-                <div class="form-list">
-                    <span>设备型号</span><input type="text" name="zcmodel" value=""/>
+                <div class="detail-item">
+                    <div class="detail-label">设备型号</div>
+                    <div class="detail-value">ProLiant DL360</div>
                 </div>
-                <div class="form-list">
-                    <span>设备序号</span><input type="text" name="zcnumber" value=""/>
+                <div class="detail-item">
+                    <div class="detail-label">设备序号</div>
+                    <div class="detail-value">6CU533V39X</div>
                 </div>
-                <div class="form-list">
-                    <span>设备配置</span><input type="text" name="zcpz" value=""/>
+                <div class="detail-item">
+                    <div class="detail-label">设备配置</div>
+                    <div class="detail-value">2Xeon/32G/300G</div>
                 </div>
-                <div class="form-list">
-                    <span>保修期</span><input type="text" name="guartime" value=""/>
+                <div class="detail-item">
+                    <div class="detail-label">保修期</div>
+                    <div class="detail-value">2020/8/24</div>
                 </div>
-                <div class="form-list">
-                    <span>备注</span><input type="text" name="comment" value=""/>
+            </div>
+
+            <div class="detail-section">
+                <div class="detail-section-title">其他信息</div>
+                <div class="detail-item">
+                    <div class="detail-label">备注</div>
+                    <div class="detail-value">闲置</div>
                 </div>
-                <!--<div class="error">输入有误，请检查！</div>-->
-                <div style="clear:both"></div>
-                <div class="form-list">
-                    <input class="form-button" type="submit" value="保存"/>
-                </div>
-                <div class="form-list">
-                     <button class="form-button" type="button" onclick="btn_cancel()">取消</button>
-                </div>
-                <div class="form-list">
-                     <button class="form-button form-button-del" type="button" onclick="btn_delete()">删除</button>
-                </div>
-            </form>
+            </div>
+
+            <div style="margin-top: 24px;">
+                <button class="button-insert" onclick="btn_edit()">编辑</button>
+                <button class="button-insert danger" onclick="btn_delete()">删除</button>
+                <button class="button-insert form-button-cancel" onclick="btn_back()">返回</button>
+            </div>
         </div>
     </div>
     <script>
-        function btn_cancel() {
-            location.href = "bgserver_list.html";
+        function btn_edit() {
+            location.href = "bgserver_add.html";
         };
 
         function btn_delete() {
+            showModal('确认删除', '确定要删除这条记录吗？此操作不可恢复。', function() {
+                showLoading();
+                setTimeout(function() {
+                    hideLoading();
+                    showToast('删除成功', 'success');
+                    setTimeout(function() {
+                        location.href = "bgserver_list.html";
+                    }, 1000);
+                }, 1000);
+            });
+        }
+
+        function btn_back() {
             location.href = "bgserver_list.html";
+        }
+    </script>
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-spinner"></div>
+    </div>
+    <div class="toast" id="toast"></div>
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal">
+            <div class="modal-header" id="modalTitle">提示</div>
+            <div class="modal-body" id="modalBody">确定要执行此操作吗？</div>
+            <div class="modal-footer">
+                <button class="modal-btn modal-btn-default" onclick="hideModal()">取消</button>
+                <button class="modal-btn modal-btn-primary" id="modalConfirm">确定</button>
+            </div>
+        </div>
+    </div>
+    <script>
+        function showToast(message, type) {
+            var toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.className = 'toast ' + type + ' show';
+            setTimeout(function() {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        function showModal(title, content, onConfirm) {
+            var overlay = document.getElementById('modalOverlay');
+            var titleEl = document.getElementById('modalTitle');
+            var bodyEl = document.getElementById('modalBody');
+            var confirmBtn = document.getElementById('modalConfirm');
+
+            titleEl.textContent = title;
+            bodyEl.textContent = content;
+            overlay.classList.add('show');
+
+            confirmBtn.onclick = function() {
+                hideModal();
+                if (onConfirm) {
+                    onConfirm();
+                }
+            };
+        }
+
+        function hideModal() {
+            document.getElementById('modalOverlay').classList.remove('show');
+        }
+
+        function showLoading() {
+            document.getElementById('loadingOverlay').classList.add('show');
+        }
+
+        function hideLoading() {
+            document.getElementById('loadingOverlay').classList.remove('show');
         }
     </script>
     <!--<script src="../static/js/bgserver.js"></script>-->

@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
-    <title>资产管理 - 非服务器</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>资产管理 - 人员管理</title>
     <link rel="stylesheet" href="../static/css/font-awesome.css">
-    <link rel="stylesheet" href="../static/css/server-list.css">
-    <link rel="stylesheet" href="../static/css/person-list.css">
+    <link rel="stylesheet" href="../static/css/common.css">
 </head>
 <body>
     <div class="nav">
@@ -33,7 +33,7 @@
         <div class="content">
             <p>人员列表</p>
             <button class="button-insert" id="btn_person_add">添加人员</button>
-            <br/><br/>
+            <div style="clear:both"></div>
             <table class="table-list">
                 <thead>
                     <tr>
@@ -41,6 +41,7 @@
                         <th>姓名</th>
                         <th>部门</th>
                         <th>管理员</th>
+                        <th>操作</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -49,17 +50,121 @@
                     <td><a href="person_detail.html">李日天</a></td>
                     <td>信息技术部</td>
                     <td>是</td>
+                    <td>
+                        <a href="person_detail.html">编辑</a>
+                        <a href="#" onclick="showDeleteConfirm()">删除</a>
+                    </td>
                 </tr>
-            </tbody>
+                <tr>
+                    <td>2</td>
+                    <td><a href="#">张三</a></td>
+                    <td>投资研究部</td>
+                    <td>否</td>
+                    <td>
+                        <a href="person_detail.html">编辑</a>
+                        <a href="#" onclick="showDeleteConfirm()">删除</a>
+                    </td>
+                </tr>
+                <tr>
+                    <td>3</td>
+                    <td><a href="#">王五</a></td>
+                    <td>综合管理部</td>
+                    <td>否</td>
+                    <td>
+                        <a href="person_detail.html">编辑</a>
+                        <a href="#" onclick="showDeleteConfirm()">删除</a>
+                    </td>
+                </tr>
+                <tr>
+                    <td>4</td>
+                    <td><a href="#">赵六</a></td>
+                    <td>安全管理部</td>
+                    <td>是</td>
+                    <td>
+                        <a href="person_detail.html">编辑</a>
+                        <a href="#" onclick="showDeleteConfirm()">删除</a>
+                    </td>
+                </tr>
+                </tbody>
             </table>
+            <div class="page">
+                <ul class="pagination">
+                    <li><a href="#">&laquo;</a></li>
+                    <li class="active"><a href="#">1</a></li>
+                    <li><a href="#">2</a></li>
+                    <li><a href="#">3</a></li>
+                    <li><a href="#">4</a></li>
+                    <li><a href="#">5</a></li>
+                    <li><a href="#">&raquo;</a></li>
+                </ul>
+            </div>
         </div>
     </div>
     <script>
         var btn_person_add = document.getElementById("btn_person_add");
         btn_person_add.onclick = function () {
             location.href = "person_add.html";
+        };
+
+        function showDeleteConfirm() {
+            showModal('确认删除', '确定要删除这条记录吗？此操作不可恢复。', function() {
+                showToast('删除成功', 'success');
+            });
         }
     </script>
-    <!--<script src="../static/js/person.js"></script>-->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-spinner"></div>
+    </div>
+    <div class="toast" id="toast"></div>
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal">
+            <div class="modal-header" id="modalTitle">提示</div>
+            <div class="modal-body" id="modalBody">确定要执行此操作吗？</div>
+            <div class="modal-footer">
+                <button class="modal-btn modal-btn-default" onclick="hideModal()">取消</button>
+                <button class="modal-btn modal-btn-primary" id="modalConfirm">确定</button>
+            </div>
+        </div>
+    </div>
+    <script>
+        function showToast(message, type) {
+            var toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.className = 'toast ' + type + ' show';
+            setTimeout(function() {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        function showModal(title, content, onConfirm) {
+            var overlay = document.getElementById('modalOverlay');
+            var titleEl = document.getElementById('modalTitle');
+            var bodyEl = document.getElementById('modalBody');
+            var confirmBtn = document.getElementById('modalConfirm');
+
+            titleEl.textContent = title;
+            bodyEl.textContent = content;
+            overlay.classList.add('show');
+
+            confirmBtn.onclick = function() {
+                hideModal();
+                if (onConfirm) {
+                    onConfirm();
+                }
+            };
+        }
+
+        function hideModal() {
+            document.getElementById('modalOverlay').classList.remove('show');
+        }
+
+        function showLoading() {
+            document.getElementById('loadingOverlay').classList.add('show');
+        }
+
+        function hideLoading() {
+            document.getElementById('loadingOverlay').classList.remove('show');
+        }
+    </script>
 </body>
 </html>
