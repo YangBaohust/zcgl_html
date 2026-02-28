@@ -1,86 +1,130 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
-    <title>资产管理 - 添加非服务器</title>
-    <link rel="stylesheet" href="../static/css/font-awesome.css">
-    <link rel="stylesheet" href="../static/css/server-list.css">
-    <link rel="stylesheet" href="../static/css/server-add.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>资产管理 - 添加非服务器资产</title>
+    <link rel="stylesheet" href="../static/css/admin.css">
 </head>
 <body>
-    <div class="nav">
-        <div class="nav-left">某某有限公司资产管理</div>
-        <div class="nav-right">
-            <div class="nav-right-name">李日天&nbsp;&nbsp;<i class="fa fa-caret-down" aria-hidden="true"></i>
-            <dl class="nav-right-signout">
-                <dd><a href="person_detail.html">修改密码</a></dd>
-                <dd><a href="login.html">退&nbsp;&nbsp;&nbsp;&nbsp;出</a></dd>
-            </dl>
+    <div class="page-container">
+        <div class="header">
+            <div class="header-left">某某有限公司资产管理</div>
+            <div class="header-right">
+                <div class="user-dropdown">
+                    <div class="user-name">李日天 ▾</div>
+                    <div class="user-menu">
+                        <a href="person_detail.html">修改密码</a>
+                        <a href="login.html">退出登录</a>
+                    </div>
                 </div>
+            </div>
+        </div>
+        <div class="main-container">
+            <div class="sidebar">
+                <ul class="sidebar-menu">
+                    <li><a href="index.html">资产概览</a></li>
+                    <li><a href="server_list.html">生产服务器</a></li>
+                    <li><a href="bgserver_list.html">办公服务器</a></li>
+                    <li><a href="nonserver_list.html">非服务器</a></li>
+                    <li><a href="person_list.html">人员管理</a></li>
+                    <li><a href="operater_log.html">日志记录</a></li>
+                </ul>
+            </div>
+            <div class="page-main">
+                <div class="page-header">
+                    <h1 class="page-title">添加非服务器资产</h1>
+                    <div class="page-actions">
+                        <button class="btn btn-default" type="button" onclick="btn_cancel()">返回列表</button>
+                    </div>
+                </div>
+                <div class="form-container">
+                    <form id="assetForm" method="post">
+                        <div class="form-section">
+                            <h3 class="form-section-title">设备信息</h3>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label><span class="required">*</span> 资产类型</label>
+                                    <input type="text" class="form-control" name="zctype" placeholder="如：路由器、交换机、打印机等">
+                                </div>
+                                <div class="form-group">
+                                    <label>设备品牌</label>
+                                    <input type="text" class="form-control" name="brand" placeholder="如：华为、H3C">
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>设备型号</label>
+                                    <input type="text" class="form-control" name="zcmodel" placeholder="请输入设备型号">
+                                </div>
+                                <div class="form-group">
+                                    <label>设备序号</label>
+                                    <input type="text" class="form-control" name="zcnumber" placeholder="请输入设备序列号">
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>功能描述</label>
+                                    <input type="text" class="form-control" name="desc" placeholder="请输入设备功能描述">
+                                </div>
+                                <div class="form-group">
+                                    <label>设备配置</label>
+                                    <input type="text" class="form-control" name="zcpz" placeholder="请输入设备配置信息">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-section">
+                            <h3 class="form-section-title">管理信息</h3>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>管理部门</label>
+                                    <input type="text" class="form-control" name="department" placeholder="请输入管理部门">
+                                </div>
+                                <div class="form-group">
+                                    <label>管理人员</label>
+                                    <input type="text" class="form-control" name="owner" placeholder="请输入管理人员">
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>所在网络</label>
+                                    <input type="text" class="form-control" name="undernet" placeholder="请输入所属网络">
+                                </div>
+                                <div class="form-group">
+                                    <label>备注</label>
+                                    <input type="text" class="form-control" name="comment" placeholder="其他备注信息">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-actions">
+                            <button class="btn btn-primary" type="button" onclick="saveForm()">保存</button>
+                            <button class="btn btn-default" type="button" onclick="btn_cancel()">取消</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
         </div>
     </div>
-    <div class="sidebar">
-        <ul>
-            <li><a href="index.html"><i class="fa fa-tachometer" aria-hidden="true"></i><span>资产概览</span></a></li>
-            <li><a href="server_list.html"><i class="fa fa-table" aria-hidden="true"></i><span>生产服务器</span></a></li>
-            <li><a href="bgserver_list.html"><i class="fa fa-th-large" aria-hidden="true"></i><span>办公服务器</span></a></li>
-            <li><a href="nonserver_list.html"><i class="fa fa-bars" aria-hidden="true"></i><span>非服务器</span></a></li>
-            <li><a href="person_list.html"><i class="fa fa-user" aria-hidden="true"></i><span>人员管理</span></a></li>
-            <li><a href="operater_log.html"><i class="fa fa-book" aria-hidden="true"></i><span>日志记录</span></a></li>
-        </ul>
-    </div>
-    <div class="wrapper">
-        <div class="content">
-            <p class="content-note1">添加非服务器资产</p>
-            <p class="content-note2">标注为*为必填项</p>
-            <div style="clear:both"></div>
-            <form class="form-table" method="post">
-                <div class="form-list">
-                    <span>*资产类型</span><input type="text" name="zctype"/>
-                </div>
-                <div class="form-list">
-                    <span>功能描述</span><input type="text" name="desc"/>
-                </div>
-                <div class="form-list">
-                    <span>设备品牌</span><input type="text" name="brand"/>
-                </div>
-                <div class="form-list">
-                    <span>设备型号</span><input type="text" name="zcmodel"/>
-                </div>
-                <div class="form-list">
-                    <span>设备序号</span><input type="text" name="zcnumber"/>
-                </div>
-                <div class="form-list">
-                    <span>设备配置</span><input type="text" name="zcpz"/>
-                </div>
-                <div class="form-list">
-                    <span>管理部门</span><input type="text" name="department"/>
-                </div>
-                <div class="form-list">
-                    <span>管理人员</span><input type="text" name="owner"/>
-                </div>
-                <div class="form-list">
-                    <span>所在网络</span><input type="text" name="undernet"/>
-                </div>
-                <div class="form-list">
-                    <span>备注</span><input type="text" name="comment"/>
-                </div>
-                <!--<div class="error">输入有误，请检查！</div>-->
-                <div style="clear:both"></div>
-                <div class="form-list">
-                    <input class="form-button" type="submit"/>
-                </div>
-                <div class="form-list">
-                     <button class="form-button" type="button" onclick="btn_cancel()">取消</button>
-                </div>
-            </form>
-        </div>
-    </div>
+    <script src="../static/js/admin.js"></script>
     <script>
         function btn_cancel() {
             location.href = "nonserver_list.html";
         }
+        function saveForm() {
+            var zctype = document.querySelector('input[name="zctype"]').value;
+            if (!zctype || zctype.trim() === '') {
+                showToast('请输入资产类型！', 'error');
+                return;
+            }
+            showLoading();
+            setTimeout(function() {
+                hideLoading();
+                showToast('添加成功！正在跳转...', 'success');
+                setTimeout(function() {
+                    location.href = "nonserver_list.html";
+                }, 1000);
+            }, 1000);
+        }
     </script>
-    <!--<script src="../static/js/nonserver.js"></script>-->
 </body>
 </html>

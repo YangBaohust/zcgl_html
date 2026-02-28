@@ -1,79 +1,146 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
-    <title>资产管理 - 人员详情</title>
-    <link rel="stylesheet" href="../static/css/font-awesome.css">
-    <link rel="stylesheet" href="../static/css/server-list.css">
-    <link rel="stylesheet" href="../static/css/server-add.css">
-    <link rel="stylesheet" href="../static/css/server-detail.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>资产管理 - 修改密码</title>
+    <link rel="stylesheet" href="../static/css/admin.css">
 </head>
 <body>
-    <div class="nav">
-        <div class="nav-left">某某有限公司资产管理</div>
-        <div class="nav-right">
-            <div class="nav-right-name">李日天&nbsp;&nbsp;<i class="fa fa-caret-down" aria-hidden="true"></i>
-            <dl class="nav-right-signout">
-                <dd><a href="person_detail.html">修改密码</a></dd>
-                <dd><a href="login.html">退&nbsp;&nbsp;&nbsp;&nbsp;出</a></dd>
-            </dl>
+    <div class="page-container">
+        <div class="header">
+            <div class="header-left">某某有限公司资产管理</div>
+            <div class="header-right">
+                <div class="user-dropdown">
+                    <div class="user-name">李日天 ▾</div>
+                    <div class="user-menu">
+                        <a href="person_detail.html">修改密码</a>
+                        <a href="login.html">退出登录</a>
+                    </div>
                 </div>
+            </div>
+        </div>
+        <div class="main-container">
+            <div class="sidebar">
+                <ul class="sidebar-menu">
+                    <li><a href="index.html">资产概览</a></li>
+                    <li><a href="server_list.html">生产服务器</a></li>
+                    <li><a href="bgserver_list.html">办公服务器</a></li>
+                    <li><a href="nonserver_list.html">非服务器</a></li>
+                    <li><a href="person_list.html">人员管理</a></li>
+                    <li><a href="operater_log.html">日志记录</a></li>
+                </ul>
+            </div>
+            <div class="page-main">
+                <div class="page-header">
+                    <h1 class="page-title">修改资料与密码</h1>
+                    <div class="page-actions">
+                        <button class="btn btn-default" type="button" onclick="btn_cancel()">返回列表</button>
+                    </div>
+                </div>
+                <div class="form-container">
+                    <form id="personForm" method="post">
+                        <div class="form-section">
+                            <h3 class="form-section-title">基本信息</h3>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label><span class="required">*</span> 姓名</label>
+                                    <input type="text" class="form-control" name="name" value="李日天">
+                                </div>
+                                <div class="form-group">
+                                    <label>部门</label>
+                                    <input type="text" class="form-control" name="department" value="IT部门">
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label><span class="required">*</span> 管理员</label>
+                                    <select class="form-control" name="isadmin">
+                                        <option value="1" selected>是 (管理员)</option>
+                                        <option value="0">否 (普通用户)</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-section">
+                            <h3 class="form-section-title">修改密码（如不需要修改请留空）</h3>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>新密码</label>
+                                    <input type="password" class="form-control" name="newpwd1" placeholder="请输入新密码">
+                                </div>
+                                <div class="form-group">
+                                    <label>确认密码</label>
+                                    <input type="password" class="form-control" name="newpwd2" placeholder="请再次输入新密码">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-actions">
+                            <button class="btn btn-primary" type="button" onclick="saveForm()">保存</button>
+                            <button class="btn btn-default" type="button" onclick="btn_cancel()">取消</button>
+                            <button class="btn btn-danger" type="button" onclick="showDeleteConfirm()">删除用户</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
         </div>
     </div>
-    <div class="sidebar">
-        <ul>
-            <li><a href="index.html"><i class="fa fa-tachometer" aria-hidden="true"></i><span>资产概览</span></a></li>
-            <li><a href="server_list.html"><i class="fa fa-table" aria-hidden="true"></i><span>生产服务器</span></a></li>
-            <li><a href="bgserver_list.html"><i class="fa fa-th-large" aria-hidden="true"></i><span>办公服务器</span></a></li>
-            <li><a href="nonserver_list.html"><i class="fa fa-bars" aria-hidden="true"></i><span>非服务器</span></a></li>
-            <li><a href="person_list.html"><i class="fa fa-user" aria-hidden="true"></i><span>人员管理</span></a></li>
-            <li><a href="operater_log.html"><i class="fa fa-book" aria-hidden="true"></i><span>日志记录</span></a></li>
-        </ul>
-    </div>
-    <div class="wrapper">
-        <div class="content">
-            <p class="content-note1">修改人员资料</p>
-            <p class="content-note2">标注为*为必填项</p>
-            <div style="clear:both"></div>
-            <form class="form-table" action="" method="post">
-                <div class="form-list">
-                    <span>*姓名</span><input type="text" name="name" value=""/>
+    <div id="deleteModal" class="modal-overlay" style="display: none;">
+        <div class="modal-dialog modal-sm">
+            <div class="modal-header">
+                <h3>确认删除</h3>
+                <button type="button" class="modal-close" onclick="closeModal('deleteModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div style="text-align: center; padding: 10px 0;">
+                    <p style="color: var(--warning-color); font-size: 20px; margin-bottom: 10px;">&#9888; 警告</p>
+                    <p>确定要删除该用户吗？</p>
+                    <p style="color: var(--text-secondary); font-size: 13px;">此操作无法撤销！</p>
                 </div>
-                <div class="form-list">
-                    <span>*新密码</span><input type="text" name="newpwd1" value=""/>
-                </div>
-                <div class="form-list">
-                    <span>*确认密码</span><input type="text" name="newpwd2" value=""/>
-                </div>
-                <div class="form-list">
-                    <span>&nbsp;&nbsp;部门</span><input type="text" name="department" value=""/>
-                </div>
-                <div class="form-list">
-                    <span>*管理员</span><input type="text" name="isadmin" value="" placeholder="1表示是管理员，0表示非管理员"/>
-                </div>
-                <!--<div class="error">输入有误，请检查！</div>-->
-                <div style="clear:both"></div>
-                <div class="form-list">
-                    <input class="form-button" type="submit" value="保存"/>
-                </div>
-                <div class="form-list">
-                     <button class="form-button" type="button" onclick="btn_cancel()">取消</button>
-                </div>
-                <div class="form-list">
-                     <button class="form-button form-button-del" type="button" onclick="btn_delete()">删除</button>
-                </div>
-            </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-danger" onclick="confirmDelete()">确认删除</button>
+                <button type="button" class="btn btn-default" onclick="closeModal('deleteModal')">取消</button>
+            </div>
         </div>
     </div>
+    <script src="../static/js/admin.js"></script>
     <script>
         function btn_cancel() {
             location.href = "person_list.html";
-        };
-
-        function btn_delete() {
-            location.href = "person_list.html";
+        }
+        function showDeleteConfirm() {
+            openModal('deleteModal');
+        }
+        function saveForm() {
+            var newpwd1 = document.querySelector('input[name="newpwd1"]').value;
+            var newpwd2 = document.querySelector('input[name="newpwd2"]').value;
+            var name = document.querySelector('input[name="name"]').value;
+            if (!name || name.trim() === '') {
+                showToast('请输入姓名！', 'error');
+                return;
+            }
+            if (newpwd1 !== newpwd2) {
+                showToast('两次输入的密码不一致！', 'error');
+                return;
+            }
+            showLoading();
+            setTimeout(function() {
+                hideLoading();
+                showToast('保存成功！', 'success');
+            }, 1000);
+        }
+        function confirmDelete() {
+            showLoading();
+            setTimeout(function() {
+                hideLoading();
+                closeModal('deleteModal');
+                showToast('删除成功！正在跳转...', 'success');
+                setTimeout(function() {
+                    location.href = "person_list.html";
+                }, 1000);
+            }, 1000);
         }
     </script>
-    <!--<script src="../static/js/person.js"></script>-->
 </body>
 </html>

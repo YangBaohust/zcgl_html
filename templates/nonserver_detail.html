@@ -1,94 +1,213 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>资产管理 - 非服务器详情</title>
-    <link rel="stylesheet" href="../static/css/font-awesome.css">
-    <link rel="stylesheet" href="../static/css/server-list.css">
-    <link rel="stylesheet" href="../static/css/server-add.css">
-    <link rel="stylesheet" href="../static/css/server-detail.css">
+    <link rel="stylesheet" href="../static/css/admin.css">
 </head>
 <body>
-    <div class="nav">
-        <div class="nav-left">某某有限公司资产管理</div>
-        <div class="nav-right">
-            <div class="nav-right-name">李日天&nbsp;&nbsp;<i class="fa fa-caret-down" aria-hidden="true"></i>
-            <dl class="nav-right-signout">
-                <dd><a href="person_detail.html">修改密码</a></dd>
-                <dd><a href="login.html">退&nbsp;&nbsp;&nbsp;&nbsp;出</a></dd>
-            </dl>
+    <div class="page-container">
+        <div class="header">
+            <div class="header-left">某某有限公司资产管理</div>
+            <div class="header-right">
+                <div class="user-dropdown">
+                    <div class="user-name">李日天 ▾</div>
+                    <div class="user-menu">
+                        <a href="person_detail.html">修改密码</a>
+                        <a href="login.html">退出登录</a>
+                    </div>
                 </div>
+            </div>
+        </div>
+        <div class="main-container">
+            <div class="sidebar">
+                <ul class="sidebar-menu">
+                    <li><a href="index.html">资产概览</a></li>
+                    <li><a href="server_list.html">生产服务器</a></li>
+                    <li><a href="bgserver_list.html">办公服务器</a></li>
+                    <li><a href="nonserver_list.html">非服务器</a></li>
+                    <li><a href="person_list.html">人员管理</a></li>
+                    <li><a href="operater_log.html">日志记录</a></li>
+                </ul>
+            </div>
+            <div class="page-main">
+                <div class="page-header">
+                    <h1 class="page-title">非服务器详情</h1>
+                    <div class="page-actions">
+                        <button class="btn btn-primary" type="button" onclick="openEditModal()">编辑</button>
+                        <button class="btn btn-danger" type="button" onclick="showDeleteConfirm()">删除</button>
+                        <button class="btn btn-default" type="button" onclick="btn_cancel()">返回列表</button>
+                    </div>
+                </div>
+                <div class="detail-section">
+                    <h2 class="detail-section-title">基本信息</h2>
+                    <div class="detail-grid">
+                        <div class="detail-item">
+                            <span class="detail-label">资产类型：</span>
+                            <span class="detail-value">路由器</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">设备品牌：</span>
+                            <span class="detail-value">华为</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">设备型号：</span>
+                            <span class="detail-value">AR6140-S</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">设备序号：</span>
+                            <span class="detail-value">2024NS001</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">设备配置：</span>
+                            <span class="detail-value">8口千兆</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">功能描述：</span>
+                            <span class="detail-value">核心路由器</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="detail-section">
+                    <h2 class="detail-section-title">管理信息</h2>
+                    <div class="detail-grid">
+                        <div class="detail-item">
+                            <span class="detail-label">管理部门：</span>
+                            <span class="detail-value">IT部门</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">管理人员：</span>
+                            <span class="detail-value">张工</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">所在网络：</span>
+                            <span class="detail-value">办公网络</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">备注：</span>
+                            <span class="detail-value">正常运行中</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
     </div>
-    <div class="sidebar">
-        <ul>
-            <li><a href="index.html"><i class="fa fa-tachometer" aria-hidden="true"></i><span>资产概览</span></a></li>
-            <li><a href="server_list.html"><i class="fa fa-table" aria-hidden="true"></i><span>生产服务器</span></a></li>
-            <li><a href="bgserver_list.html"><i class="fa fa-th-large" aria-hidden="true"></i><span>办公服务器</span></a></li>
-            <li><a href="nonserver_list.html"><i class="fa fa-bars" aria-hidden="true"></i><span>非服务器</span></a></li>
-            <li><a href="person_list.html"><i class="fa fa-user" aria-hidden="true"></i><span>人员管理</span></a></li>
-            <li><a href="operater_log.html"><i class="fa fa-book" aria-hidden="true"></i><span>日志记录</span></a></li>
-        </ul>
-    </div>
-    <div class="wrapper">
-        <div class="content">
-            <p class="content-note1">修改非服务器资源</p>
-            <p class="content-note2">标注为*为必填项</p>
-            <div style="clear:both"></div>
-            <form class="form-table" action="" method="post">
-                <div class="form-list">
-                    <span>*资产类型</span><input type="text" name="zctype" value=""/>
-                </div>
-                <div class="form-list">
-                    <span>功能描述</span><input type="text" name="desc" value=""/>
-                </div>
-                <div class="form-list">
-                    <span>设备品牌</span><input type="text" name="brand" value=""/>
-                </div>
-                <div class="form-list">
-                    <span>设备型号</span><input type="text" name="zcmodel" value=""/>
-                </div>
-                <div class="form-list">
-                    <span>设备序号</span><input type="text" name="zcnumber" value=""/>
-                </div>
-                <div class="form-list">
-                    <span>设备配置</span><input type="text" name="zcpz" value=""/>
-                </div>
-                <div class="form-list">
-                    <span>管理部门</span><input type="text" name="department" value=""/>
-                </div>
-                <div class="form-list">
-                    <span>管理人员</span><input type="text" name="owner" value=""/>
-                </div>
-                <div class="form-list">
-                    <span>所在网络</span><input type="text" name="undernet" value=""/>
-                </div>
-                <div class="form-list">
-                    <span>备注</span><input type="text" name="comment" value=""/>
-                </div>
-                <!--<div class="error">输入有误，请检查！</div>-->
-                <div style="clear:both"></div>
-                <div class="form-list">
-                    <input class="form-button" type="submit" value="保存"/>
-                </div>
-                <div class="form-list">
-                     <button class="form-button" type="button" onclick="btn_cancel()">取消</button>
-                </div>
-                <div class="form-list">
-                     <button class="form-button form-button-del" type="button" onclick="btn_delete()">删除</button>
-                </div>
-            </form>
+    <div id="editModal" class="modal-overlay" style="display: none;">
+        <div class="modal-dialog">
+            <div class="modal-header">
+                <h3>编辑非服务器资产</h3>
+                <button type="button" class="modal-close" onclick="closeModal('editModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form class="form-container" id="editForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label><span class="required">*</span> 资产类型</label>
+                            <input type="text" class="form-control" name="zctype" value="路由器">
+                        </div>
+                        <div class="form-group">
+                            <label>设备品牌</label>
+                            <input type="text" class="form-control" name="brand" value="华为">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>设备型号</label>
+                            <input type="text" class="form-control" name="zcmodel" value="AR6140-S">
+                        </div>
+                        <div class="form-group">
+                            <label>设备序号</label>
+                            <input type="text" class="form-control" name="zcnumber" value="2024NS001">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>功能描述</label>
+                            <input type="text" class="form-control" name="desc" value="核心路由器">
+                        </div>
+                        <div class="form-group">
+                            <label>设备配置</label>
+                            <input type="text" class="form-control" name="zcpz" value="8口千兆">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>管理部门</label>
+                            <input type="text" class="form-control" name="department" value="IT部门">
+                        </div>
+                        <div class="form-group">
+                            <label>管理人员</label>
+                            <input type="text" class="form-control" name="owner" value="张工">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>所在网络</label>
+                            <input type="text" class="form-control" name="undernet" value="办公网络">
+                        </div>
+                        <div class="form-group">
+                            <label>备注</label>
+                            <input type="text" class="form-control" name="comment" value="正常运行中">
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" onclick="saveEdit()">保存</button>
+                <button type="button" class="btn btn-default" onclick="closeModal('editModal')">取消</button>
+            </div>
         </div>
     </div>
+    <div id="deleteModal" class="modal-overlay" style="display: none;">
+        <div class="modal-dialog modal-sm">
+            <div class="modal-header">
+                <h3>确认删除</h3>
+                <button type="button" class="modal-close" onclick="closeModal('deleteModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div style="text-align: center; padding: 10px 0;">
+                    <p style="color: var(--warning-color); font-size: 20px; margin-bottom: 10px;">&#9888; 警告</p>
+                    <p>确定要删除该资产吗？</p>
+                    <p style="color: var(--text-secondary); font-size: 13px;">此操作无法撤销！</p>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-danger" onclick="confirmDelete()">确认删除</button>
+                <button type="button" class="btn btn-default" onclick="closeModal('deleteModal')">取消</button>
+            </div>
+        </div>
+    </div>
+    <script src="../static/js/admin.js"></script>
     <script>
         function btn_cancel() {
             location.href = "nonserver_list.html";
-        };
-
-        function btn_delete() {
-            location.href = "nonserver_list.html";
+        }
+        function openEditModal() {
+            openModal('editModal');
+        }
+        function showDeleteConfirm() {
+            openModal('deleteModal');
+        }
+        function saveEdit() {
+            showLoading();
+            setTimeout(function() {
+                hideLoading();
+                closeModal('editModal');
+                showToast('保存成功！', 'success');
+            }, 1000);
+        }
+        function confirmDelete() {
+            showLoading();
+            setTimeout(function() {
+                hideLoading();
+                closeModal('deleteModal');
+                showToast('删除成功！正在跳转...', 'success');
+                setTimeout(function() {
+                    location.href = "nonserver_list.html";
+                }, 1000);
+            }, 1000);
         }
     </script>
-    <!--<script src="../static/js/nonserver.js"></script>-->
 </body>
 </html>
