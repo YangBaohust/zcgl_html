@@ -1,23 +1,26 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>资产管理 - 人员详情</title>
     <link rel="stylesheet" href="../static/css/font-awesome.css">
-    <link rel="stylesheet" href="../static/css/server-list.css">
-    <link rel="stylesheet" href="../static/css/server-add.css">
-    <link rel="stylesheet" href="../static/css/server-detail.css">
+    <link rel="stylesheet" href="../static/css/common.css">
 </head>
 <body>
     <div class="nav">
-        <div class="nav-left">某某有限公司资产管理</div>
+        <div class="nav-left">
+            <i class="fa fa-cube"></i>
+            某某有限公司资产管理
+        </div>
         <div class="nav-right">
-            <div class="nav-right-name">李日天&nbsp;&nbsp;<i class="fa fa-caret-down" aria-hidden="true"></i>
-            <dl class="nav-right-signout">
-                <dd><a href="person_detail.html">修改密码</a></dd>
-                <dd><a href="login.html">退&nbsp;&nbsp;&nbsp;&nbsp;出</a></dd>
-            </dl>
-                </div>
+            <div class="nav-right-name">
+                李日天&nbsp;&nbsp;<i class="fa fa-caret-down" aria-hidden="true"></i>
+                <dl class="nav-right-signout">
+                    <dd><a href="person_detail.html"><i class="fa fa-key"></i> 修改密码</a></dd>
+                    <dd><a href="login.html"><i class="fa fa-sign-out"></i> 退出登录</a></dd>
+                </dl>
+            </div>
         </div>
     </div>
     <div class="sidebar">
@@ -26,54 +29,208 @@
             <li><a href="server_list.html"><i class="fa fa-table" aria-hidden="true"></i><span>生产服务器</span></a></li>
             <li><a href="bgserver_list.html"><i class="fa fa-th-large" aria-hidden="true"></i><span>办公服务器</span></a></li>
             <li><a href="nonserver_list.html"><i class="fa fa-bars" aria-hidden="true"></i><span>非服务器</span></a></li>
-            <li><a href="person_list.html"><i class="fa fa-user" aria-hidden="true"></i><span>人员管理</span></a></li>
+            <li class="active-li"><a href="person_list.html"><i class="fa fa-user" aria-hidden="true"></i><span>人员管理</span></a></li>
             <li><a href="operater_log.html"><i class="fa fa-book" aria-hidden="true"></i><span>日志记录</span></a></li>
         </ul>
     </div>
     <div class="wrapper">
         <div class="content">
-            <p class="content-note1">修改人员资料</p>
-            <p class="content-note2">标注为*为必填项</p>
-            <div style="clear:both"></div>
-            <form class="form-table" action="" method="post">
-                <div class="form-list">
-                    <span>*姓名</span><input type="text" name="name" value=""/>
+            <div class="page-header">
+                <div class="page-title">
+                    <i class="fa fa-user"></i>
+                    修改人员资料
                 </div>
-                <div class="form-list">
-                    <span>*新密码</span><input type="text" name="newpwd1" value=""/>
+                <div class="page-actions">
+                    <button class="btn btn-default" onclick="btn_cancel()">
+                        <i class="fa fa-arrow-left"></i> 返回列表
+                    </button>
                 </div>
-                <div class="form-list">
-                    <span>*确认密码</span><input type="text" name="newpwd2" value=""/>
+            </div>
+
+            <div class="form-container">
+                <div class="form-header">
+                    <h2><i class="fa fa-user-edit"></i> 修改人员资料</h2>
+                    <p>标注 <span class="text-danger">*</span> 为必填项</p>
                 </div>
-                <div class="form-list">
-                    <span>&nbsp;&nbsp;部门</span><input type="text" name="department" value=""/>
-                </div>
-                <div class="form-list">
-                    <span>*管理员</span><input type="text" name="isadmin" value="" placeholder="1表示是管理员，0表示非管理员"/>
-                </div>
-                <!--<div class="error">输入有误，请检查！</div>-->
-                <div style="clear:both"></div>
-                <div class="form-list">
-                    <input class="form-button" type="submit" value="保存"/>
-                </div>
-                <div class="form-list">
-                     <button class="form-button" type="button" onclick="btn_cancel()">取消</button>
-                </div>
-                <div class="form-list">
-                     <button class="form-button form-button-del" type="button" onclick="btn_delete()">删除</button>
-                </div>
-            </form>
+                <form action="" method="post" id="personForm">
+                    <div class="form-group">
+                        <label class="form-label"><span class="required">*</span>姓名</label>
+                        <input class="form-control" type="text" name="name" id="name" value="李日天" placeholder="请输入姓名" required>
+                        <div class="form-error" id="nameError" style="display: none;">
+                            <i class="fa fa-exclamation-circle"></i> 请输入姓名
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label"><span class="required">*</span>新密码</label>
+                        <input class="form-control" type="password" name="newpwd1" id="newpwd1" placeholder="请输入新密码（不修改请留空）">
+                        <div class="form-hint">密码长度至少6位</div>
+                        <div class="form-error" id="pwd1Error" style="display: none;">
+                            <i class="fa fa-exclamation-circle"></i> 密码长度至少6位
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label"><span class="required">*</span>确认密码</label>
+                        <input class="form-control" type="password" name="newpwd2" id="newpwd2" placeholder="请再次输入新密码">
+                        <div class="form-error" id="pwd2Error" style="display: none;">
+                            <i class="fa fa-exclamation-circle"></i> 两次输入的密码不一致
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">部门</label>
+                        <input class="form-control" type="text" name="department" value="信息技术部" placeholder="请输入部门名称">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label"><span class="required">*</span>管理员权限</label>
+                        <select class="form-control" name="isadmin" id="isadmin" required>
+                            <option value="">请选择</option>
+                            <option value="1" selected>是</option>
+                            <option value="0">否</option>
+                        </select>
+                        <div class="form-hint">管理员拥有系统全部权限</div>
+                        <div class="form-error" id="isadminError" style="display: none;">
+                            <i class="fa fa-exclamation-circle"></i> 请选择管理员权限
+                        </div>
+                    </div>
+                    <div class="form-actions">
+                        <button class="btn btn-primary" type="submit" id="submitBtn">
+                            <i class="fa fa-check"></i> 保存
+                        </button>
+                        <button class="btn btn-danger" type="button" onclick="btn_delete()">
+                            <i class="fa fa-trash"></i> 删除
+                        </button>
+                        <button class="btn btn-default" type="button" onclick="btn_cancel()">
+                            <i class="fa fa-times"></i> 取消
+                        </button>
+                    </div>
+                </form>
+            </div>
         </div>
     </div>
+
+    <div class="toast-container" id="toastContainer"></div>
+
+    <div class="modal-overlay" id="confirmModal" style="display: none;">
+        <div class="modal">
+            <div class="modal-header">
+                <span class="modal-title">确认删除</span>
+                <button class="modal-close" onclick="closeModal()">
+                    <i class="fa fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body confirm">
+                <i class="fa fa-exclamation-triangle warning-icon"></i>
+                <span>确定要删除此人员信息吗？此操作不可恢复。</span>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-default" onclick="closeModal()">取消</button>
+                <button class="btn btn-danger" id="confirmDeleteBtn">确认删除</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="loading-overlay" id="loadingOverlay" style="display: none;">
+        <div style="text-align: center;">
+            <div class="loading-spinner"></div>
+            <div class="loading-text">保存中...</div>
+        </div>
+    </div>
+
     <script>
         function btn_cancel() {
             location.href = "person_list.html";
-        };
+        }
 
         function btn_delete() {
-            location.href = "person_list.html";
+            document.getElementById('confirmModal').style.display = 'flex';
         }
+
+        function closeModal() {
+            document.getElementById('confirmModal').style.display = 'none';
+        }
+
+        document.getElementById('confirmDeleteBtn').onclick = function() {
+            closeModal();
+            showToast('删除成功', 'success');
+            setTimeout(function() {
+                location.href = "person_list.html";
+            }, 1000);
+        };
+
+        document.getElementById('confirmModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeModal();
+            }
+        });
+
+        function showToast(message, type) {
+            var container = document.getElementById('toastContainer');
+            var toast = document.createElement('div');
+            toast.className = 'toast toast-' + type;
+            
+            var iconClass = type === 'success' ? 'fa-check-circle' : 
+                           type === 'error' ? 'fa-times-circle' : 
+                           type === 'warning' ? 'fa-exclamation-circle' : 'fa-info-circle';
+            
+            toast.innerHTML = '<i class="fa ' + iconClass + '"></i>' +
+                '<span class="toast-message">' + message + '</span>' +
+                '<button class="toast-close" onclick="this.parentElement.remove()">' +
+                '<i class="fa fa-times"></i></button>';
+            
+            container.appendChild(toast);
+            
+            setTimeout(function() {
+                toast.style.animation = 'slideIn 0.3s ease reverse';
+                setTimeout(function() {
+                    toast.remove();
+                }, 300);
+            }, 3000);
+        }
+
+        document.getElementById('personForm').addEventListener('submit', function(e) {
+            var name = document.getElementById('name');
+            var pwd1 = document.getElementById('newpwd1');
+            var pwd2 = document.getElementById('newpwd2');
+            var isadmin = document.getElementById('isadmin');
+            var isValid = true;
+
+            document.querySelectorAll('.form-control').forEach(function(el) {
+                el.classList.remove('error');
+            });
+            document.querySelectorAll('.form-error').forEach(function(el) {
+                el.style.display = 'none';
+            });
+
+            if (!name.value.trim()) {
+                name.classList.add('error');
+                document.getElementById('nameError').style.display = 'flex';
+                isValid = false;
+            }
+
+            if (pwd1.value && pwd1.value.length < 6) {
+                pwd1.classList.add('error');
+                document.getElementById('pwd1Error').style.display = 'flex';
+                isValid = false;
+            }
+
+            if (pwd1.value && pwd1.value !== pwd2.value) {
+                pwd2.classList.add('error');
+                document.getElementById('pwd2Error').style.display = 'flex';
+                isValid = false;
+            }
+
+            if (!isadmin.value) {
+                isadmin.classList.add('error');
+                document.getElementById('isadminError').style.display = 'flex';
+                isValid = false;
+            }
+
+            if (!isValid) {
+                e.preventDefault();
+                return false;
+            }
+
+            document.getElementById('loadingOverlay').style.display = 'flex';
+        });
     </script>
-    <!--<script src="../static/js/person.js"></script>-->
 </body>
 </html>

@@ -1,22 +1,26 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
-    <title>资产管理 - 添加非服务器</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>资产管理 - 添加非服务器资产</title>
     <link rel="stylesheet" href="../static/css/font-awesome.css">
-    <link rel="stylesheet" href="../static/css/server-list.css">
-    <link rel="stylesheet" href="../static/css/server-add.css">
+    <link rel="stylesheet" href="../static/css/common.css">
 </head>
 <body>
     <div class="nav">
-        <div class="nav-left">某某有限公司资产管理</div>
+        <div class="nav-left">
+            <i class="fa fa-cube"></i>
+            某某有限公司资产管理
+        </div>
         <div class="nav-right">
-            <div class="nav-right-name">李日天&nbsp;&nbsp;<i class="fa fa-caret-down" aria-hidden="true"></i>
-            <dl class="nav-right-signout">
-                <dd><a href="person_detail.html">修改密码</a></dd>
-                <dd><a href="login.html">退&nbsp;&nbsp;&nbsp;&nbsp;出</a></dd>
-            </dl>
-                </div>
+            <div class="nav-right-name">
+                李日天&nbsp;&nbsp;<i class="fa fa-caret-down" aria-hidden="true"></i>
+                <dl class="nav-right-signout">
+                    <dd><a href="person_detail.html"><i class="fa fa-key"></i> 修改密码</a></dd>
+                    <dd><a href="login.html"><i class="fa fa-sign-out"></i> 退出登录</a></dd>
+                </dl>
+            </div>
         </div>
     </div>
     <div class="sidebar">
@@ -24,63 +28,142 @@
             <li><a href="index.html"><i class="fa fa-tachometer" aria-hidden="true"></i><span>资产概览</span></a></li>
             <li><a href="server_list.html"><i class="fa fa-table" aria-hidden="true"></i><span>生产服务器</span></a></li>
             <li><a href="bgserver_list.html"><i class="fa fa-th-large" aria-hidden="true"></i><span>办公服务器</span></a></li>
-            <li><a href="nonserver_list.html"><i class="fa fa-bars" aria-hidden="true"></i><span>非服务器</span></a></li>
+            <li class="active-li"><a href="nonserver_list.html"><i class="fa fa-bars" aria-hidden="true"></i><span>非服务器</span></a></li>
             <li><a href="person_list.html"><i class="fa fa-user" aria-hidden="true"></i><span>人员管理</span></a></li>
             <li><a href="operater_log.html"><i class="fa fa-book" aria-hidden="true"></i><span>日志记录</span></a></li>
         </ul>
     </div>
     <div class="wrapper">
         <div class="content">
-            <p class="content-note1">添加非服务器资产</p>
-            <p class="content-note2">标注为*为必填项</p>
-            <div style="clear:both"></div>
-            <form class="form-table" method="post">
-                <div class="form-list">
-                    <span>*资产类型</span><input type="text" name="zctype"/>
+            <div class="form-container">
+                <div class="form-header">
+                    <h2><i class="fa fa-plus-circle"></i> 添加非服务器资产</h2>
+                    <p>标注 <span class="text-danger">*</span> 为必填项</p>
                 </div>
-                <div class="form-list">
-                    <span>功能描述</span><input type="text" name="desc"/>
-                </div>
-                <div class="form-list">
-                    <span>设备品牌</span><input type="text" name="brand"/>
-                </div>
-                <div class="form-list">
-                    <span>设备型号</span><input type="text" name="zcmodel"/>
-                </div>
-                <div class="form-list">
-                    <span>设备序号</span><input type="text" name="zcnumber"/>
-                </div>
-                <div class="form-list">
-                    <span>设备配置</span><input type="text" name="zcpz"/>
-                </div>
-                <div class="form-list">
-                    <span>管理部门</span><input type="text" name="department"/>
-                </div>
-                <div class="form-list">
-                    <span>管理人员</span><input type="text" name="owner"/>
-                </div>
-                <div class="form-list">
-                    <span>所在网络</span><input type="text" name="undernet"/>
-                </div>
-                <div class="form-list">
-                    <span>备注</span><input type="text" name="comment"/>
-                </div>
-                <!--<div class="error">输入有误，请检查！</div>-->
-                <div style="clear:both"></div>
-                <div class="form-list">
-                    <input class="form-button" type="submit"/>
-                </div>
-                <div class="form-list">
-                     <button class="form-button" type="button" onclick="btn_cancel()">取消</button>
-                </div>
-            </form>
+                <form action="" method="post" id="assetForm">
+                    <div class="form-group">
+                        <label class="form-label"><span class="required">*</span>资产类型</label>
+                        <select class="form-control" name="zctype" id="zctype" required>
+                            <option value="">请选择资产类型</option>
+                            <option value="笔记本">笔记本</option>
+                            <option value="台式机">台式机</option>
+                            <option value="电话机">电话机</option>
+                            <option value="摄像头">摄像头</option>
+                            <option value="打印机">打印机</option>
+                            <option value="其他">其他</option>
+                        </select>
+                        <div class="form-error" id="zctypeError" style="display: none;">
+                            <i class="fa fa-exclamation-circle"></i> 请选择资产类型
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">功能描述</label>
+                        <input class="form-control" type="text" name="desc" placeholder="请输入功能描述">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">设备品牌</label>
+                        <input class="form-control" type="text" name="brand" placeholder="请输入设备品牌">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">设备型号</label>
+                        <input class="form-control" type="text" name="zcmodel" placeholder="请输入设备型号">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">设备序号</label>
+                        <input class="form-control" type="text" name="zcnumber" placeholder="请输入设备序号">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">设备配置</label>
+                        <input class="form-control" type="text" name="zcpz" placeholder="例如：I5/8G/500G">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">管理部门</label>
+                        <input class="form-control" type="text" name="department" placeholder="请输入管理部门">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">管理人员</label>
+                        <input class="form-control" type="text" name="manager" placeholder="请输入管理人员姓名">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">所在网络</label>
+                        <select class="form-control" name="network">
+                            <option value="">请选择所在网络</option>
+                            <option value="办公">办公</option>
+                            <option value="生产">生产</option>
+                            <option value="其他">其他</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">备注</label>
+                        <textarea class="form-control" name="comment" rows="3" placeholder="请输入备注信息"></textarea>
+                    </div>
+                    <div class="form-actions">
+                        <button class="btn btn-primary" type="submit" id="submitBtn">
+                            <i class="fa fa-check"></i> 提交
+                        </button>
+                        <button class="btn btn-default" type="button" onclick="btn_cancel()">
+                            <i class="fa fa-times"></i> 取消
+                        </button>
+                    </div>
+                </form>
+            </div>
         </div>
     </div>
+
+    <div class="toast-container" id="toastContainer"></div>
+
+    <div class="loading-overlay" id="loadingOverlay" style="display: none;">
+        <div style="text-align: center;">
+            <div class="loading-spinner"></div>
+            <div class="loading-text">提交中...</div>
+        </div>
+    </div>
+
     <script>
         function btn_cancel() {
             location.href = "nonserver_list.html";
         }
+
+        function showToast(message, type) {
+            var container = document.getElementById('toastContainer');
+            var toast = document.createElement('div');
+            toast.className = 'toast toast-' + type;
+            
+            var iconClass = type === 'success' ? 'fa-check-circle' : 
+                           type === 'error' ? 'fa-times-circle' : 
+                           type === 'warning' ? 'fa-exclamation-circle' : 'fa-info-circle';
+            
+            toast.innerHTML = '<i class="fa ' + iconClass + '"></i>' +
+                '<span class="toast-message">' + message + '</span>' +
+                '<button class="toast-close" onclick="this.parentElement.remove()">' +
+                '<i class="fa fa-times"></i></button>';
+            
+            container.appendChild(toast);
+            
+            setTimeout(function() {
+                toast.style.animation = 'slideIn 0.3s ease reverse';
+                setTimeout(function() {
+                    toast.remove();
+                }, 300);
+            }, 3000);
+        }
+
+        document.getElementById('assetForm').addEventListener('submit', function(e) {
+            var zctype = document.getElementById('zctype');
+            var zctypeError = document.getElementById('zctypeError');
+            
+            zctype.classList.remove('error');
+            zctypeError.style.display = 'none';
+            
+            if (!zctype.value) {
+                zctype.classList.add('error');
+                zctypeError.style.display = 'flex';
+                e.preventDefault();
+                return false;
+            }
+
+            document.getElementById('loadingOverlay').style.display = 'flex';
+        });
     </script>
-    <!--<script src="../static/js/nonserver.js"></script>-->
 </body>
 </html>

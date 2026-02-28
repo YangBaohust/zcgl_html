@@ -1,23 +1,26 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
-    <title>资产管理 - 非服务器详情</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>资产管理 - 非服务器资产详情</title>
     <link rel="stylesheet" href="../static/css/font-awesome.css">
-    <link rel="stylesheet" href="../static/css/server-list.css">
-    <link rel="stylesheet" href="../static/css/server-add.css">
-    <link rel="stylesheet" href="../static/css/server-detail.css">
+    <link rel="stylesheet" href="../static/css/common.css">
 </head>
 <body>
     <div class="nav">
-        <div class="nav-left">某某有限公司资产管理</div>
+        <div class="nav-left">
+            <i class="fa fa-cube"></i>
+            某某有限公司资产管理
+        </div>
         <div class="nav-right">
-            <div class="nav-right-name">李日天&nbsp;&nbsp;<i class="fa fa-caret-down" aria-hidden="true"></i>
-            <dl class="nav-right-signout">
-                <dd><a href="person_detail.html">修改密码</a></dd>
-                <dd><a href="login.html">退&nbsp;&nbsp;&nbsp;&nbsp;出</a></dd>
-            </dl>
-                </div>
+            <div class="nav-right-name">
+                李日天&nbsp;&nbsp;<i class="fa fa-caret-down" aria-hidden="true"></i>
+                <dl class="nav-right-signout">
+                    <dd><a href="person_detail.html"><i class="fa fa-key"></i> 修改密码</a></dd>
+                    <dd><a href="login.html"><i class="fa fa-sign-out"></i> 退出登录</a></dd>
+                </dl>
+            </div>
         </div>
     </div>
     <div class="sidebar">
@@ -25,70 +28,188 @@
             <li><a href="index.html"><i class="fa fa-tachometer" aria-hidden="true"></i><span>资产概览</span></a></li>
             <li><a href="server_list.html"><i class="fa fa-table" aria-hidden="true"></i><span>生产服务器</span></a></li>
             <li><a href="bgserver_list.html"><i class="fa fa-th-large" aria-hidden="true"></i><span>办公服务器</span></a></li>
-            <li><a href="nonserver_list.html"><i class="fa fa-bars" aria-hidden="true"></i><span>非服务器</span></a></li>
+            <li class="active-li"><a href="nonserver_list.html"><i class="fa fa-bars" aria-hidden="true"></i><span>非服务器</span></a></li>
             <li><a href="person_list.html"><i class="fa fa-user" aria-hidden="true"></i><span>人员管理</span></a></li>
             <li><a href="operater_log.html"><i class="fa fa-book" aria-hidden="true"></i><span>日志记录</span></a></li>
         </ul>
     </div>
     <div class="wrapper">
         <div class="content">
-            <p class="content-note1">修改非服务器资源</p>
-            <p class="content-note2">标注为*为必填项</p>
-            <div style="clear:both"></div>
-            <form class="form-table" action="" method="post">
-                <div class="form-list">
-                    <span>*资产类型</span><input type="text" name="zctype" value=""/>
+            <div class="page-header">
+                <div class="page-title">
+                    <i class="fa fa-bars"></i>
+                    非服务器资产详情
                 </div>
-                <div class="form-list">
-                    <span>功能描述</span><input type="text" name="desc" value=""/>
+                <div class="page-actions">
+                    <button class="btn btn-default" onclick="btn_cancel()">
+                        <i class="fa fa-arrow-left"></i> 返回列表
+                    </button>
                 </div>
-                <div class="form-list">
-                    <span>设备品牌</span><input type="text" name="brand" value=""/>
+            </div>
+
+            <div class="detail-container">
+                <div class="detail-section">
+                    <div class="detail-header">
+                        <i class="fa fa-info-circle"></i> 基本信息
+                    </div>
+                    <div class="detail-body">
+                        <div class="detail-row">
+                            <div class="detail-label">资产类型</div>
+                            <div class="detail-value">笔记本</div>
+                        </div>
+                        <div class="detail-row">
+                            <div class="detail-label">功能描述</div>
+                            <div class="detail-value">办公用</div>
+                        </div>
+                    </div>
                 </div>
-                <div class="form-list">
-                    <span>设备型号</span><input type="text" name="zcmodel" value=""/>
+
+                <div class="detail-section">
+                    <div class="detail-header">
+                        <i class="fa fa-microchip"></i> 设备信息
+                    </div>
+                    <div class="detail-body">
+                        <div class="detail-row">
+                            <div class="detail-label">设备品牌</div>
+                            <div class="detail-value">Lenovo</div>
+                        </div>
+                        <div class="detail-row">
+                            <div class="detail-label">设备型号</div>
+                            <div class="detail-value">Thinkpad X250</div>
+                        </div>
+                        <div class="detail-row">
+                            <div class="detail-label">设备序号</div>
+                            <div class="detail-value">PC-06V3AX</div>
+                        </div>
+                        <div class="detail-row">
+                            <div class="detail-label">设备配置</div>
+                            <div class="detail-value">I5/8G/500G</div>
+                        </div>
+                    </div>
                 </div>
-                <div class="form-list">
-                    <span>设备序号</span><input type="text" name="zcnumber" value=""/>
+
+                <div class="detail-section">
+                    <div class="detail-header">
+                        <i class="fa fa-users"></i> 管理信息
+                    </div>
+                    <div class="detail-body">
+                        <div class="detail-row">
+                            <div class="detail-label">管理部门</div>
+                            <div class="detail-value">投资研究部</div>
+                        </div>
+                        <div class="detail-row">
+                            <div class="detail-label">管理人员</div>
+                            <div class="detail-value">徐文璐</div>
+                        </div>
+                        <div class="detail-row">
+                            <div class="detail-label">所在网络</div>
+                            <div class="detail-value">办公</div>
+                        </div>
+                    </div>
                 </div>
-                <div class="form-list">
-                    <span>设备配置</span><input type="text" name="zcpz" value=""/>
+
+                <div class="detail-section">
+                    <div class="detail-header">
+                        <i class="fa fa-sticky-note"></i> 备注信息
+                    </div>
+                    <div class="detail-body">
+                        <div class="detail-row">
+                            <div class="detail-label">备注</div>
+                            <div class="detail-value">...</div>
+                        </div>
+                    </div>
                 </div>
-                <div class="form-list">
-                    <span>管理部门</span><input type="text" name="department" value=""/>
+
+                <div class="form-actions">
+                    <button class="btn btn-primary" onclick="btn_edit()">
+                        <i class="fa fa-edit"></i> 编辑
+                    </button>
+                    <button class="btn btn-danger" onclick="btn_delete()">
+                        <i class="fa fa-trash"></i> 删除
+                    </button>
+                    <button class="btn btn-default" onclick="btn_cancel()">
+                        <i class="fa fa-times"></i> 取消
+                    </button>
                 </div>
-                <div class="form-list">
-                    <span>管理人员</span><input type="text" name="owner" value=""/>
-                </div>
-                <div class="form-list">
-                    <span>所在网络</span><input type="text" name="undernet" value=""/>
-                </div>
-                <div class="form-list">
-                    <span>备注</span><input type="text" name="comment" value=""/>
-                </div>
-                <!--<div class="error">输入有误，请检查！</div>-->
-                <div style="clear:both"></div>
-                <div class="form-list">
-                    <input class="form-button" type="submit" value="保存"/>
-                </div>
-                <div class="form-list">
-                     <button class="form-button" type="button" onclick="btn_cancel()">取消</button>
-                </div>
-                <div class="form-list">
-                     <button class="form-button form-button-del" type="button" onclick="btn_delete()">删除</button>
-                </div>
-            </form>
+            </div>
         </div>
     </div>
+
+    <div class="toast-container" id="toastContainer"></div>
+
+    <div class="modal-overlay" id="confirmModal" style="display: none;">
+        <div class="modal">
+            <div class="modal-header">
+                <span class="modal-title">确认删除</span>
+                <button class="modal-close" onclick="closeModal()">
+                    <i class="fa fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body confirm">
+                <i class="fa fa-exclamation-triangle warning-icon"></i>
+                <span>确定要删除此资产信息吗？此操作不可恢复。</span>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-default" onclick="closeModal()">取消</button>
+                <button class="btn btn-danger" id="confirmDeleteBtn">确认删除</button>
+            </div>
+        </div>
+    </div>
+
     <script>
         function btn_cancel() {
             location.href = "nonserver_list.html";
-        };
+        }
+
+        function btn_edit() {
+            showToast('正在跳转编辑页面...', 'info');
+        }
 
         function btn_delete() {
-            location.href = "nonserver_list.html";
+            document.getElementById('confirmModal').style.display = 'flex';
+        }
+
+        function closeModal() {
+            document.getElementById('confirmModal').style.display = 'none';
+        }
+
+        document.getElementById('confirmDeleteBtn').onclick = function() {
+            closeModal();
+            showToast('删除成功', 'success');
+            setTimeout(function() {
+                location.href = "nonserver_list.html";
+            }, 1000);
+        };
+
+        document.getElementById('confirmModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeModal();
+            }
+        });
+
+        function showToast(message, type) {
+            var container = document.getElementById('toastContainer');
+            var toast = document.createElement('div');
+            toast.className = 'toast toast-' + type;
+            
+            var iconClass = type === 'success' ? 'fa-check-circle' : 
+                           type === 'error' ? 'fa-times-circle' : 
+                           type === 'warning' ? 'fa-exclamation-circle' : 'fa-info-circle';
+            
+            toast.innerHTML = '<i class="fa ' + iconClass + '"></i>' +
+                '<span class="toast-message">' + message + '</span>' +
+                '<button class="toast-close" onclick="this.parentElement.remove()">' +
+                '<i class="fa fa-times"></i></button>';
+            
+            container.appendChild(toast);
+            
+            setTimeout(function() {
+                toast.style.animation = 'slideIn 0.3s ease reverse';
+                setTimeout(function() {
+                    toast.remove();
+                }, 300);
+            }, 3000);
         }
     </script>
-    <!--<script src="../static/js/nonserver.js"></script>-->
 </body>
 </html>
