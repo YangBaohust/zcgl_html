@@ -1,91 +1,353 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>资产管理 - 操作日志</title>
     <link rel="stylesheet" href="../static/css/font-awesome.css">
-    <link rel="stylesheet" href="../static/css/server-list.css">
+    <link rel="stylesheet" href="../static/css/common.css">
+    <style>
+        .log-type {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+        
+        .log-type-add {
+            background: #f6ffed;
+            color: #52c41a;
+        }
+        
+        .log-type-edit {
+            background: #e6f7ff;
+            color: #1890ff;
+        }
+        
+        .log-type-delete {
+            background: #fff2f0;
+            color: #ff4d4f;
+        }
+        
+        .log-type-login {
+            background: #f9f0ff;
+            color: #722ed1;
+        }
+        
+        .filter-bar {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 24px;
+            padding: 16px;
+            background: #fafafa;
+            border-radius: var(--border-radius);
+            flex-wrap: wrap;
+        }
+        
+        .filter-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .filter-item label {
+            font-size: 13px;
+            color: var(--text-secondary);
+            white-space: nowrap;
+        }
+        
+        .filter-item .form-input,
+        .filter-item .form-select {
+            width: 160px;
+        }
+        
+        .timeline-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+        }
+        
+        @media screen and (max-width: 768px) {
+            .filter-bar {
+                flex-direction: column;
+            }
+            
+            .filter-item {
+                width: 100%;
+            }
+            
+            .filter-item .form-input,
+            .filter-item .form-select {
+                width: 100%;
+            }
+        }
+    </style>
 </head>
 <body>
+    <!-- 顶部导航 -->
     <div class="nav">
         <div class="nav-left">某某有限公司资产管理</div>
         <div class="nav-right">
-            <div class="nav-right-name">李日天&nbsp;&nbsp;<i class="fa fa-caret-down" aria-hidden="true"></i>
-            <dl class="nav-right-signout">
-                <dd><a href="person_detail.html">修改密码</a></dd>
-                <dd><a href="login.html">退&nbsp;&nbsp;&nbsp;&nbsp;出</a></dd>
-            </dl>
-                </div>
+            <div class="nav-right-name">
+                <i class="fa fa-user-circle"></i>
+                <span>李日天</span>
+                <i class="fa fa-caret-down"></i>
+                <dl class="nav-right-signout">
+                    <dd><a href="person_detail.html"><i class="fa fa-key"></i> 修改密码</a></dd>
+                    <dd><a href="login.html"><i class="fa fa-sign-out"></i> 退出登录</a></dd>
+                </dl>
+            </div>
         </div>
     </div>
+    
+    <!-- 侧边栏 -->
     <div class="sidebar">
         <ul>
-            <li><a href="index.html"><i class="fa fa-tachometer" aria-hidden="true"></i><span class="">资产概览</span></a></li>
-            <li><a href="server_list.html"><i class="fa fa-table" aria-hidden="true"></i><span>生产服务器</span></a></li>
-            <li><a href="bgserver_list.html"><i class="fa fa-th-large" aria-hidden="true"></i><span class="">办公服务器</span></a></li>
-            <li><a href="nonserver_list.html"><i class="fa fa-bars" aria-hidden="true"></i><span class="">非服务器</span></a></li>
-            <li><a href="person_list.html"><i class="fa fa-user" aria-hidden="true"></i><span class="">人员管理</span></a></li>
-            <li class="active-li"><a href="operater_log.html"><i class="fa fa-book" aria-hidden="true"></i><span class="">日志记录</span></a></li>
+            <li>
+                <a href="index.html">
+                    <i class="fa fa-tachometer"></i>
+                    <span>资产概览</span>
+                </a>
+            </li>
+            <li>
+                <a href="server_list.html">
+                    <i class="fa fa-server"></i>
+                    <span>生产服务器</span>
+                </a>
+            </li>
+            <li>
+                <a href="bgserver_list.html">
+                    <i class="fa fa-desktop"></i>
+                    <span>办公服务器</span>
+                </a>
+            </li>
+            <li>
+                <a href="nonserver_list.html">
+                    <i class="fa fa-cube"></i>
+                    <span>非服务器</span>
+                </a>
+            </li>
+            <li>
+                <a href="person_list.html">
+                    <i class="fa fa-users"></i>
+                    <span>人员管理</span>
+                </a>
+            </li>
+            <li class="active-li">
+                <a href="operater_log.html">
+                    <i class="fa fa-history"></i>
+                    <span>日志记录</span>
+                </a>
+            </li>
         </ul>
     </div>
+    
+    <!-- 主内容区 -->
     <div class="wrapper">
         <div class="content">
-            <p>操作日志</p>
-            <div class="form-class">
-                <form>
-                    <input class="form-text" type="text" placeholder="搜索..."/>
-                    <button class="form-submit" type="submit">
-                        <i class='fa fa-search' aria-hidden='true'></i>
-                    </button>
-                </form>
+            <div class="page-header">
+                <h1 class="page-title">操作日志</h1>
+                <p class="page-subtitle">查看系统操作记录和审计日志</p>
             </div>
-            <br/><br/>
-            <table class="table-list">
-                <thead>
-                    <tr>
-                        <th>序号</th>
-                        <th>人员</th>
-                        <th>操作类型</th>
-                        <th>操作内容</th>
-                        <th>操作时间</th>
-                    </tr>
-                </thead>
-                <tbody>
-                <tr>
-                    <td>1</td>
-                    <td>李日天</td>
-                    <td>修改</td>
-                    <td>ip-10.10.10.10</td>
-                    <td>2019-07-16 14:30</td>
-                </tr>
-                <tr>
-                    <td>2</td>
-                    <td>李日天</td>
-                    <td>增加</td>
-                    <td>ip-10.10.10.12</td>
-                    <td>2019-07-16 14:30</td>
-                </tr>
-                <tr>
-                    <td>3</td>
-                    <td>李日天</td>
-                    <td>删除</td>
-                    <td>ip-10.10.10.13</td>
-                    <td>2019-07-16 14:30</td>
-                </tr>
-            </tbody>
-            </table>
-            <div class="page">
+            
+            <!-- 筛选栏 -->
+            <div class="filter-bar">
+                <div class="filter-item">
+                    <label>操作类型：</label>
+                    <select class="form-select" id="filterType">
+                        <option value="">全部</option>
+                        <option value="add">新增</option>
+                        <option value="edit">修改</option>
+                        <option value="delete">删除</option>
+                        <option value="login">登录</option>
+                    </select>
+                </div>
+                <div class="filter-item">
+                    <label>操作人员：</label>
+                    <input type="text" class="form-input" id="filterUser" placeholder="输入姓名">
+                </div>
+                <div class="filter-item">
+                    <label>开始日期：</label>
+                    <input type="date" class="form-input" id="filterStartDate">
+                </div>
+                <div class="filter-item">
+                    <label>结束日期：</label>
+                    <input type="date" class="form-input" id="filterEndDate">
+                </div>
+                <div class="filter-item" style="margin-left: auto;">
+                    <button class="btn btn-primary" onclick="handleFilter()">
+                        <i class="fa fa-filter"></i> 筛选
+                    </button>
+                    <button class="btn btn-default" onclick="handleReset()">
+                        <i class="fa fa-refresh"></i> 重置
+                    </button>
+                </div>
+            </div>
+            
+            <!-- 数据表格 -->
+            <div class="table-container">
+                <table class="table-list" id="logTable">
+                    <thead>
+                        <tr>
+                            <th style="width: 60px;">序号</th>
+                            <th>操作人员</th>
+                            <th>操作类型</th>
+                            <th>操作内容</th>
+                            <th>IP地址</th>
+                            <th>操作时间</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>1</td>
+                            <td>
+                                <i class="fa fa-user-circle text-primary"></i>
+                                李日天
+                            </td>
+                            <td>
+                                <span class="log-type log-type-edit">
+                                    <i class="fa fa-edit"></i> 修改
+                                </span>
+                            </td>
+                            <td>修改服务器信息：ip-192.168.0.1</td>
+                            <td>192.168.1.100</td>
+                            <td>2019-07-16 14:30:25</td>
+                        </tr>
+                        <tr>
+                            <td>2</td>
+                            <td>
+                                <i class="fa fa-user-circle text-primary"></i>
+                                李日天
+                            </td>
+                            <td>
+                                <span class="log-type log-type-add">
+                                    <i class="fa fa-plus"></i> 新增
+                                </span>
+                            </td>
+                            <td>新增服务器：ip-192.168.0.2</td>
+                            <td>192.168.1.100</td>
+                            <td>2019-07-16 14:28:10</td>
+                        </tr>
+                        <tr>
+                            <td>3</td>
+                            <td>
+                                <i class="fa fa-user-circle text-primary"></i>
+                                李日天
+                            </td>
+                            <td>
+                                <span class="log-type log-type-delete">
+                                    <i class="fa fa-trash"></i> 删除
+                                </span>
+                            </td>
+                            <td>删除服务器：ip-192.168.0.3</td>
+                            <td>192.168.1.100</td>
+                            <td>2019-07-16 14:25:33</td>
+                        </tr>
+                        <tr>
+                            <td>4</td>
+                            <td>
+                                <i class="fa fa-user-circle text-muted"></i>
+                                张三
+                            </td>
+                            <td>
+                                <span class="log-type log-type-login">
+                                    <i class="fa fa-sign-in"></i> 登录
+                                </span>
+                            </td>
+                            <td>用户登录系统</td>
+                            <td>192.168.1.105</td>
+                            <td>2019-07-16 09:15:00</td>
+                        </tr>
+                        <tr>
+                            <td>5</td>
+                            <td>
+                                <i class="fa fa-user-circle text-primary"></i>
+                                李日天
+                            </td>
+                            <td>
+                                <span class="log-type log-type-edit">
+                                    <i class="fa fa-edit"></i> 修改
+                                </span>
+                            </td>
+                            <td>修改人员信息：张三</td>
+                            <td>192.168.1.100</td>
+                            <td>2019-07-15 16:45:18</td>
+                        </tr>
+                        <tr>
+                            <td>6</td>
+                            <td>
+                                <i class="fa fa-user-circle text-primary"></i>
+                                李日天
+                            </td>
+                            <td>
+                                <span class="log-type log-type-add">
+                                    <i class="fa fa-plus"></i> 新增
+                                </span>
+                            </td>
+                            <td>新增人员：李四</td>
+                            <td>192.168.1.100</td>
+                            <td>2019-07-15 10:20:05</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <!-- 分页 -->
+            <div class="pagination-wrapper">
+                <span class="pagination-info">共 <strong>156</strong> 条记录，第 <strong>1</strong> / <strong>16</strong> 页</span>
                 <ul class="pagination">
-                    <li><a href="#">&laquo;</a></li>
-                    <li><a href="#">1</a></li>
+                    <li class="disabled"><a href="#"><i class="fa fa-angle-double-left"></i></a></li>
+                    <li class="disabled"><a href="#"><i class="fa fa-angle-left"></i></a></li>
+                    <li class="active"><a href="#">1</a></li>
                     <li><a href="#">2</a></li>
                     <li><a href="#">3</a></li>
                     <li><a href="#">4</a></li>
                     <li><a href="#">5</a></li>
-                    <li><a href="#">&raquo;</a></li>
+                    <li><a href="#"><i class="fa fa-angle-right"></i></a></li>
+                    <li><a href="#"><i class="fa fa-angle-double-right"></i></a></li>
                 </ul>
             </div>
         </div>
     </div>
+    
+    <script src="../static/js/common.js"></script>
+    <script>
+        // 筛选功能
+        function handleFilter() {
+            const type = document.getElementById('filterType').value;
+            const user = document.getElementById('filterUser').value;
+            const startDate = document.getElementById('filterStartDate').value;
+            const endDate = document.getElementById('filterEndDate').value;
+            
+            Toast.success('筛选条件已应用');
+            console.log('筛选条件：', { type, user, startDate, endDate });
+        }
+        
+        // 重置功能
+        function handleReset() {
+            document.getElementById('filterType').value = '';
+            document.getElementById('filterUser').value = '';
+            document.getElementById('filterStartDate').value = '';
+            document.getElementById('filterEndDate').value = '';
+            Toast.success('筛选条件已重置');
+        }
+        
+        // 设置默认日期范围（最近7天）
+        document.addEventListener('DOMContentLoaded', function() {
+            const endDate = new Date();
+            const startDate = new Date();
+            startDate.setDate(startDate.getDate() - 7);
+            
+            document.getElementById('filterEndDate').value = endDate.toISOString().split('T')[0];
+            document.getElementById('filterStartDate').value = startDate.toISOString().split('T')[0];
+        });
+    </script>
 </body>
 </html>
