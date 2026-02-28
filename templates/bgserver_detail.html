@@ -1,97 +1,315 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>资产管理 - 办公服务器详情</title>
-    <link rel="stylesheet" href="../static/css/font-awesome.css">
-    <link rel="stylesheet" href="../static/css/server-list.css">
-    <link rel="stylesheet" href="../static/css/server-add.css">
-    <link rel="stylesheet" href="../static/css/server-detail.css">
+    <link rel="stylesheet" href="../static/css/admin.css">
 </head>
 <body>
-    <div class="nav">
-        <div class="nav-left">某某有限公司资产管理</div>
-        <div class="nav-right">
-            <div class="nav-right-name">李日天&nbsp;&nbsp;<i class="fa fa-caret-down" aria-hidden="true"></i>
-            <dl class="nav-right-signout">
-                <dd><a href="person_detail.html">修改密码</a></dd>
-                <dd><a href="login.html">退&nbsp;&nbsp;&nbsp;&nbsp;出</a></dd>
-            </dl>
+    <div class="page-container">
+        <div class="header">
+            <div class="header-left">
+                <div class="logo-text">某某有限公司资产管理</div>
+            </div>
+            <div class="header-right">
+                <div class="user-dropdown">
+                    <span class="user-name">李日天</span>
+                    <div class="user-menu">
+                        <a href="person_detail.html" class="user-menu-item">修改密码</a>
+                        <a href="login.html" class="user-menu-item">退出</a>
+                    </div>
                 </div>
+            </div>
+        </div>
+
+        <div class="main-container">
+            <div class="sidebar">
+                <ul class="sidebar-menu">
+                    <li>
+                        <a href="index.html">
+                            <span>资产概览</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="server_list.html">
+                            <span>生产服务器</span>
+                        </a>
+                    </li>
+                    <li class="active">
+                        <a href="bgserver_list.html">
+                            <span>办公服务器</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="nonserver_list.html">
+                            <span>非服务器</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="person_list.html">
+                            <span>人员管理</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="operater_log.html">
+                            <span>日志记录</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="page-main">
+                <div class="page-header">
+                    <h2 class="page-title">办公服务器详情</h2>
+                    <div class="page-header-actions">
+                        <button class="btn btn-primary" id="btnEdit">编辑</button>
+                        <button class="btn btn-danger" id="btnDelete">删除</button>
+                        <button class="btn btn-default" onclick="location.href='bgserver_list.html'">返回列表</button>
+                    </div>
+                </div>
+
+                <div class="page-content">
+                    <div class="detail-section">
+                        <div class="detail-section-title">基本信息</div>
+                        <div class="detail-grid">
+                            <div class="detail-item">
+                                <span class="detail-label">IP地址</span>
+                                <span class="detail-value">192.168.1.100</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">资产类型</span>
+                                <span class="detail-value">服务器</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">功能描述</span>
+                                <span class="detail-value">文件服务器</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">服务器类型</span>
+                                <span class="detail-value">Windows</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">数据库类型</span>
+                                <span class="detail-value">无</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">当前状态</span>
+                                <span class="detail-value"><span class="tag tag-success">在用</span></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="detail-section">
+                        <div class="detail-section-title">设备信息</div>
+                        <div class="detail-grid">
+                            <div class="detail-item">
+                                <span class="detail-label">设备品牌</span>
+                                <span class="detail-value">Dell</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">设备型号</span>
+                                <span class="detail-value">PowerEdge R740</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">设备序号</span>
+                                <span class="detail-value">7DX456L2</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">设备配置</span>
+                                <span class="detail-value">2Xeon/16G/500G</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">保修期</span>
+                                <span class="detail-value">2022/12/31</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="detail-section">
+                        <div class="detail-section-title">备注信息</div>
+                        <div class="detail-content">
+                            <p>办公用文件存储服务器，存储公司日常办公文档。</p>
+                        </div>
+                    </div>
+
+                    <div class="detail-section">
+                        <div class="detail-section-title">操作记录</div>
+                        <div class="table-wrapper">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>操作时间</th>
+                                        <th>操作人</th>
+                                        <th>操作类型</th>
+                                        <th>操作内容</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>2024-02-01 09:30:00</td>
+                                        <td>王五</td>
+                                        <td><span class="tag tag-info">修改</span></td>
+                                        <td>更新设备配置信息</td>
+                                    </tr>
+                                    <tr>
+                                        <td>2023-10-15 14:00:00</td>
+                                        <td>系统</td>
+                                        <td><span class="tag tag-success">创建</span></td>
+                                        <td>添加服务器资产</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
     </div>
-    <div class="sidebar">
-        <ul>
-            <li><a href="index.html"><i class="fa fa-tachometer" aria-hidden="true"></i><span>资产概览</span></a></li>
-            <li><a href="server_list.html"><i class="fa fa-table" aria-hidden="true"></i><span>生产服务器</span></a></li>
-            <li><a href="bgserver_list.html"><i class="fa fa-th-large" aria-hidden="true"></i><span>办公服务器</span></a></li>
-            <li><a href="nonserver_list.html"><i class="fa fa-bars" aria-hidden="true"></i><span>非服务器</span></a></li>
-            <li><a href="person_list.html"><i class="fa fa-user" aria-hidden="true"></i><span>人员管理</span></a></li>
-            <li><a href="operater_log.html"><i class="fa fa-book" aria-hidden="true"></i><span>日志记录</span></a></li>
-        </ul>
-    </div>
-    <div class="wrapper">
-        <div class="content">
-            <p class="content-note1">修改办公服务器</p>
-            <p class="content-note2">标注为*为必填项</p>
-            <div style="clear:both"></div>
-            <form class="form-table" action="" method="post">
-                <div class="form-list">
-                    <span>*IP地址</span><input type="text" name="ipaddress" value=""/>
+
+    <div class="modal-overlay" id="editModal" style="display: none;">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3 class="modal-title">编辑服务器信息</h3>
+                    <button class="modal-close" onclick="closeModal('editModal')">&times;</button>
                 </div>
-                <div class="form-list">
-                    <span>资产类型</span><input type="text" name="zctype" value=""/>
+                <div class="modal-body">
+                    <form class="form-container" id="editForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label">
+                                    <span class="required">*</span>IP地址
+                                </label>
+                                <input type="text" class="form-input" name="ipaddress" value="192.168.1.100" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">资产类型</label>
+                                <input type="text" class="form-input" name="zctype" value="服务器">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label">功能描述</label>
+                                <input type="text" class="form-input" name="desc" value="文件服务器">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">服务器类型</label>
+                                <select class="form-select" name="servertype">
+                                    <option value="Linux">Linux</option>
+                                    <option value="Windows" selected>Windows</option>
+                                    <option value="Unix">Unix</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label">数据库类型</label>
+                                <select class="form-select" name="dbtype">
+                                    <option value="Oracle">Oracle</option>
+                                    <option value="MySQL">MySQL</option>
+                                    <option value="SQLServer">SQL Server</option>
+                                    <option value="无" selected>无</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">设备品牌</label>
+                                <input type="text" class="form-input" name="brand" value="Dell">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label">设备型号</label>
+                                <input type="text" class="form-input" name="zcmodel" value="PowerEdge R740">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">设备序号</label>
+                                <input type="text" class="form-input" name="zcnumber" value="7DX456L2">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label">设备配置</label>
+                                <input type="text" class="form-input" name="zcpz" value="2Xeon/16G/500G">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">保修期</label>
+                                <input type="date" class="form-input" name="guartime" value="2022-12-31">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group form-group-full">
+                                <label class="form-label">备注</label>
+                                <textarea class="form-textarea" name="comment" rows="3">办公用文件存储服务器，存储公司日常办公文档。</textarea>
+                            </div>
+                        </div>
+                    </form>
                 </div>
-                <div class="form-list">
-                    <span>功能描述</span><input type="text" name="desc" value=""/>
+                <div class="modal-footer">
+                    <button class="btn btn-default" onclick="closeModal('editModal')">取消</button>
+                    <button class="btn btn-primary" onclick="saveEdit()">保存修改</button>
                 </div>
-                <div class="form-list">
-                    <span>服务器类型</span><input type="text" name="servertype" value=""/>
-                </div>
-                <div class="form-list">
-                    <span>数据库类型</span><input type="text" name="dbtype" value=""/>
-                </div>
-                <div class="form-list">
-                    <span>设备品牌</span><input type="text" name="brand" value=""/>
-                </div>
-                <div class="form-list">
-                    <span>设备型号</span><input type="text" name="zcmodel" value=""/>
-                </div>
-                <div class="form-list">
-                    <span>设备序号</span><input type="text" name="zcnumber" value=""/>
-                </div>
-                <div class="form-list">
-                    <span>设备配置</span><input type="text" name="zcpz" value=""/>
-                </div>
-                <div class="form-list">
-                    <span>保修期</span><input type="text" name="guartime" value=""/>
-                </div>
-                <div class="form-list">
-                    <span>备注</span><input type="text" name="comment" value=""/>
-                </div>
-                <!--<div class="error">输入有误，请检查！</div>-->
-                <div style="clear:both"></div>
-                <div class="form-list">
-                    <input class="form-button" type="submit" value="保存"/>
-                </div>
-                <div class="form-list">
-                     <button class="form-button" type="button" onclick="btn_cancel()">取消</button>
-                </div>
-                <div class="form-list">
-                     <button class="form-button form-button-del" type="button" onclick="btn_delete()">删除</button>
-                </div>
-            </form>
+            </div>
         </div>
     </div>
+
+    <div class="modal-overlay" id="deleteModal" style="display: none;">
+        <div class="modal-dialog modal-sm">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3 class="modal-title">确认删除</h3>
+                    <button class="modal-close" onclick="closeModal('deleteModal')">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <p style="color: var(--warning-color); font-size: 20px; margin-bottom: 10px;">⚠ 警告</p>
+                    <p>您确定要删除这条服务器记录吗？</p>
+                    <p style="color: var(--danger-color); font-size: 12px; margin-top: 10px;">此操作不可撤销，请谨慎操作！</p>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-default" onclick="closeModal('deleteModal')">取消</button>
+                    <button class="btn btn-danger" onclick="confirmDelete()">确认删除</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="loading-overlay" id="loadingOverlay" style="display: none;">
+        <div class="loading-spinner"></div>
+        <div class="loading-text">加载中...</div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script src="../static/js/admin.js"></script>
     <script>
-        function btn_cancel() {
-            location.href = "bgserver_list.html";
+        document.getElementById('btnEdit').onclick = function() {
+            openModal('editModal');
         };
 
-        function btn_delete() {
-            location.href = "bgserver_list.html";
+        document.getElementById('btnDelete').onclick = function() {
+            openModal('deleteModal');
+        };
+
+        function saveEdit() {
+            closeModal('editModal');
+            showLoading('正在保存...');
+            setTimeout(function() {
+                hideLoading();
+                showToast('保存成功！', 'success');
+            }, 800);
+        }
+
+        function confirmDelete() {
+            closeModal('deleteModal');
+            showLoading('正在删除...');
+            setTimeout(function() {
+                hideLoading();
+                showToast('删除成功！', 'success');
+                setTimeout(function() {
+                    location.href = 'bgserver_list.html';
+                }, 1000);
+            }, 800);
         }
     </script>
-    <!--<script src="../static/js/bgserver.js"></script>-->
 </body>
 </html>

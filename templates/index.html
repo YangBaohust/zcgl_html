@@ -1,274 +1,381 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>资产管理 - 首页</title>
     <link rel="stylesheet" href="../static/css/font-awesome.css">
-    <link rel="stylesheet" href="../static/css/server-list.css">
-    <link rel="stylesheet" href="../static/css/index.css">
+    <link rel="stylesheet" href="../static/css/admin.css">
 </head>
 <body>
-    <div class="nav">
-        <div class="nav-left">某某有限公司资产管理</div>
-        <div class="nav-right">
-            <div class="nav-right-name">李日天&nbsp;&nbsp;<i class="fa fa-caret-down" aria-hidden="true"></i>
-            <dl class="nav-right-signout">
-                <dd><a href="person_detail.html">修改密码</a></dd>
-                <dd><a href="login.html">退&nbsp;&nbsp;&nbsp;&nbsp;出</a></dd>
-            </dl>
+    <div class="page-container">
+        <div class="header">
+            <div class="header-left">
+                <div class="logo-text">某某有限公司资产管理</div>
+            </div>
+            <div class="header-right">
+                <div class="user-dropdown">
+                    <span class="user-name">李日天</span>
+                    <div class="user-menu">
+                        <a href="person_detail.html" class="user-menu-item">修改密码</a>
+                        <a href="login.html" class="user-menu-item">退出</a>
+                    </div>
                 </div>
-        </div>
-    </div>
-    <div class="sidebar">
-        <ul>
-            <li class="active-li"><a href="index.html"><i class="fa fa-tachometer" aria-hidden="true"></i><span class="">资产概览</span></a></li>
-            <li><a href="server_list.html"><i class="fa fa-table" aria-hidden="true"></i><span>生产服务器</span></a></li>
-            <li><a href="bgserver_list.html"><i class="fa fa-th-large" aria-hidden="true"></i><span class="">办公服务器</span></a></li>
-            <li><a href="nonserver_list.html"><i class="fa fa-bars" aria-hidden="true"></i><span class="">非服务器</span></a></li>
-            <li><a href="person_list.html"><i class="fa fa-user" aria-hidden="true"></i><span class="">人员管理</span></a></li>
-            <li><a href="operater_log.html"><i class="fa fa-book" aria-hidden="true"></i><span class="">日志记录</span></a></li>
-        </ul>
-    </div>
-    <div class="wrapper">
-        <div class="content">
-            <div class="table-left">
-                <p>生产服务器统计</p>
-                <br/><br/>
-                <table class="table-list">
-                    <thead>
-                        <tr>
-                            <th class="table-line">序号</th>
-                            <th>资产类型</th>
-                            <th class="table-line">数量</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td class="table-line">1</td>
-                            <td>服务器</td>
-                            <td class="table-line">3</td>
-                        </tr>
-                        <tr>
-                            <td class="table-line">2</td>
-                            <td>网关</td>
-                            <td class="table-line">5</td>
-                        </tr>
-                        <tr>
-                            <td class="table-line" colspan="2">合计</td>
-                            <td class="table-line">8</td>
-                        </tr>
-                    </tbody>
-                </table>
-                <br/><br/>
-                <table class="table-list">
-                    <thead>
-                        <tr>
-                            <th class="table-line">序号</th>
-                            <th>服务器类型</th>
-                            <th class="table-line">数量</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td class="table-line">1</td>
-                            <td>Linux</td>
-                            <td class="table-line">15</td>
-                        </tr>
-                        <tr>
-                            <td class="table-line">2</td>
-                            <td>Windows</td>
-                            <td class="table-line">20</td>
-                        </tr>
-                        <tr>
-                            <td class="table-line" colspan="2">合计</td>
-                            <td class="table-line">35</td>
-                        </tr>
-                    </tbody>
-                </table>
-                <br/><br/>
-                <table class="table-list">
-                    <thead>
-                        <tr>
-                            <th class="table-line">序号</th>
-                            <th>数据库类型</th>
-                            <th class="table-line">数量</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td class="table-line">1</td>
-                            <td>Oracle</td>
-                            <td class="table-line">20</td>
-                        </tr>
-                        <tr>
-                            <td class="table-line">2</td>
-                            <td>Mysql</td>
-                            <td class="table-line">12</td>
-                        </tr>
-                        <tr>
-                            <td class="table-line">3</td>
-                            <td>Sql Server</td>
-                            <td class="table-line">8</td>
-                        </tr>
-                        <tr>
-                            <td class="table-line" colspan="2">合计</td>
-                            <td class="table-line">40</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-            <div class="table-middle">
-                <p>办公服务器统计</p>
-                <br/><br/>
-                <table class="table-list">
-                    <thead>
-                        <tr>
-                            <th class="table-line">序号</th>
-                            <th>资产类型</th>
-                            <th class="table-line">数量</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td class="table-line">1</td>
-                            <td>服务器</td>
-                            <td class="table-line">3</td>
-                        </tr>
-                        <tr>
-                            <td class="table-line">2</td>
-                            <td>网关</td>
-                            <td class="table-line">5</td>
-                        </tr>
-                        <tr>
-                            <td class="table-line" colspan="2">合计</td>
-                            <td class="table-line">8</td>
-                        </tr>
-                    </tbody>
-                </table>
-                <br/><br/>
-                <table class="table-list">
-                    <thead>
-                        <tr>
-                            <th class="table-line">序号</th>
-                            <th>服务器类型</th>
-                            <th class="table-line">数量</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td class="table-line">1</td>
-                            <td>Linux</td>
-                            <td class="table-line">15</td>
-                        </tr>
-                        <tr>
-                            <td class="table-line">2</td>
-                            <td>Windows</td>
-                            <td class="table-line">20</td>
-                        </tr>
-                        <tr>
-                            <td class="table-line" colspan="2">合计</td>
-                            <td class="table-line">35</td>
-                        </tr>
-                    </tbody>
-                </table>
-                <br/><br/>
-                <table class="table-list">
-                    <thead>
-                        <tr>
-                            <th class="table-line">序号</th>
-                            <th>数据库类型</th>
-                            <th class="table-line">数量</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td class="table-line">1</td>
-                            <td>Oracle</td>
-                            <td class="table-line">20</td>
-                        </tr>
-                        <tr>
-                            <td class="table-line">2</td>
-                            <td>Mysql</td>
-                            <td class="table-line">12</td>
-                        </tr>
-                        <tr>
-                            <td class="table-line">3</td>
-                            <td>Sql Server</td>
-                            <td class="table-line">8</td>
-                        </tr>
-                        <tr>
-                            <td class="table-line" colspan="2">合计</td>
-                            <td class="table-line">40</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-            <div class="table-right">
-                <p>非服务器统计</p>
-                <br/><br/>
-                <table class="table-list">
-                    <thead>
-                        <tr>
-                            <th class="table-line">序号</th>
-                            <th>资产类型</th>
-                            <th class="table-line">数量</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td class="table-line">1</td>
-                            <td>笔记本</td>
-                            <td class="table-line">3</td>
-                        </tr>
-                        <tr>
-                            <td class="table-line">2</td>
-                            <td>台式机</td>
-                            <td class="table-line">5</td>
-                        </tr>
-                        <tr>
-                            <td class="table-line">3</td>
-                            <td>电话机</td>
-                            <td class="table-line">7</td>
-                        </tr>
-                        <tr>
-                            <td class="table-line">4</td>
-                            <td>摄像头</td>
-                            <td class="table-line">5</td>
-                        </tr>
-                        <tr>
-                            <td class="table-line" colspan="2">合计</td>
-                            <td class="table-line">20</td>
-                        </tr>
-                    </tbody>
-                </table>
-                <br/><br/>
-                <table class="table-list">
-                    <thead>
-                        <tr>
-                            <th class="table-line">序号</th>
-                            <th>所在网络</th>
-                            <th class="table-line">数量</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td class="table-line">1</td>
-                            <td>办公</td>
-                            <td class="table-line">15</td>
-                        </tr>
-                        <tr>
-                            <td class="table-line">2</td>
-                            <td>生产</td>
-                            <td class="table-line">20</td>
-                        </tr>
-                        <tr>
-                            <td class="table-line" colspan="2">合计</td>
-                            <td class="table-line">35</td>
-                        </tr>
-                    </tbody>
-                </table>
             </div>
         </div>
+
+        <div class="main-container">
+            <div class="sidebar">
+                <ul class="sidebar-menu">
+                    <li class="active">
+                        <a href="index.html">
+                            <i class="fa fa-tachometer"></i>
+                            <span>资产概览</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="server_list.html">
+                            <i class="fa fa-table"></i>
+                            <span>生产服务器</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="bgserver_list.html">
+                            <i class="fa fa-th-large"></i>
+                            <span>办公服务器</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="nonserver_list.html">
+                            <i class="fa fa-bars"></i>
+                            <span>非服务器</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="person_list.html">
+                            <i class="fa fa-user"></i>
+                            <span>人员管理</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="operater_log.html">
+                            <i class="fa fa-book"></i>
+                            <span>日志记录</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="page-main">
+                <div class="page-header">
+                    <h2 class="page-title">资产概览</h2>
+                </div>
+
+                <div class="page-content">
+                    <div class="dashboard-grid">
+                        <div class="card dashboard-card">
+                            <div class="card-header">
+                                <h3 class="card-title">生产服务器统计</h3>
+                            </div>
+                            <div class="card-body">
+                                <div class="stat-group">
+                                    <h4 class="stat-title">资产类型</h4>
+                                    <table class="data-table">
+                                        <thead>
+                                            <tr>
+                                                <th>序号</th>
+                                                <th>资产类型</th>
+                                                <th>数量</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td>1</td>
+                                                <td>服务器</td>
+                                                <td>3</td>
+                                            </tr>
+                                            <tr>
+                                                <td>2</td>
+                                                <td>网关</td>
+                                                <td>5</td>
+                                            </tr>
+                                            <tr class="summary-row">
+                                                <td colspan="2"><strong>合计</strong></td>
+                                                <td><strong>8</strong></td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+
+                                <div class="stat-group">
+                                    <h4 class="stat-title">服务器类型</h4>
+                                    <table class="data-table">
+                                        <thead>
+                                            <tr>
+                                                <th>序号</th>
+                                                <th>服务器类型</th>
+                                                <th>数量</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td>1</td>
+                                                <td>Linux</td>
+                                                <td>15</td>
+                                            </tr>
+                                            <tr>
+                                                <td>2</td>
+                                                <td>Windows</td>
+                                                <td>20</td>
+                                            </tr>
+                                            <tr class="summary-row">
+                                                <td colspan="2"><strong>合计</strong></td>
+                                                <td><strong>35</strong></td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+
+                                <div class="stat-group">
+                                    <h4 class="stat-title">数据库类型</h4>
+                                    <table class="data-table">
+                                        <thead>
+                                            <tr>
+                                                <th>序号</th>
+                                                <th>数据库类型</th>
+                                                <th>数量</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td>1</td>
+                                                <td>Oracle</td>
+                                                <td>20</td>
+                                            </tr>
+                                            <tr>
+                                                <td>2</td>
+                                                <td>Mysql</td>
+                                                <td>12</td>
+                                            </tr>
+                                            <tr>
+                                                <td>3</td>
+                                                <td>Sql Server</td>
+                                                <td>8</td>
+                                            </tr>
+                                            <tr class="summary-row">
+                                                <td colspan="2"><strong>合计</strong></td>
+                                                <td><strong>40</strong></td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card dashboard-card">
+                            <div class="card-header">
+                                <h3 class="card-title">办公服务器统计</h3>
+                            </div>
+                            <div class="card-body">
+                                <div class="stat-group">
+                                    <h4 class="stat-title">资产类型</h4>
+                                    <table class="data-table">
+                                        <thead>
+                                            <tr>
+                                                <th>序号</th>
+                                                <th>资产类型</th>
+                                                <th>数量</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td>1</td>
+                                                <td>服务器</td>
+                                                <td>3</td>
+                                            </tr>
+                                            <tr>
+                                                <td>2</td>
+                                                <td>网关</td>
+                                                <td>5</td>
+                                            </tr>
+                                            <tr class="summary-row">
+                                                <td colspan="2"><strong>合计</strong></td>
+                                                <td><strong>8</strong></td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+
+                                <div class="stat-group">
+                                    <h4 class="stat-title">服务器类型</h4>
+                                    <table class="data-table">
+                                        <thead>
+                                            <tr>
+                                                <th>序号</th>
+                                                <th>服务器类型</th>
+                                                <th>数量</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td>1</td>
+                                                <td>Linux</td>
+                                                <td>15</td>
+                                            </tr>
+                                            <tr>
+                                                <td>2</td>
+                                                <td>Windows</td>
+                                                <td>20</td>
+                                            </tr>
+                                            <tr class="summary-row">
+                                                <td colspan="2"><strong>合计</strong></td>
+                                                <td><strong>35</strong></td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+
+                                <div class="stat-group">
+                                    <h4 class="stat-title">数据库类型</h4>
+                                    <table class="data-table">
+                                        <thead>
+                                            <tr>
+                                                <th>序号</th>
+                                                <th>数据库类型</th>
+                                                <th>数量</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td>1</td>
+                                                <td>Oracle</td>
+                                                <td>20</td>
+                                            </tr>
+                                            <tr>
+                                                <td>2</td>
+                                                <td>Mysql</td>
+                                                <td>12</td>
+                                            </tr>
+                                            <tr>
+                                                <td>3</td>
+                                                <td>Sql Server</td>
+                                                <td>8</td>
+                                            </tr>
+                                            <tr class="summary-row">
+                                                <td colspan="2"><strong>合计</strong></td>
+                                                <td><strong>40</strong></td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card dashboard-card">
+                            <div class="card-header">
+                                <h3 class="card-title">非服务器统计</h3>
+                            </div>
+                            <div class="card-body">
+                                <div class="stat-group">
+                                    <h4 class="stat-title">资产类型</h4>
+                                    <table class="data-table">
+                                        <thead>
+                                            <tr>
+                                                <th>序号</th>
+                                                <th>资产类型</th>
+                                                <th>数量</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td>1</td>
+                                                <td>笔记本</td>
+                                                <td>3</td>
+                                            </tr>
+                                            <tr>
+                                                <td>2</td>
+                                                <td>台式机</td>
+                                                <td>5</td>
+                                            </tr>
+                                            <tr>
+                                                <td>3</td>
+                                                <td>电话机</td>
+                                                <td>7</td>
+                                            </tr>
+                                            <tr>
+                                                <td>4</td>
+                                                <td>摄像头</td>
+                                                <td>5</td>
+                                            </tr>
+                                            <tr class="summary-row">
+                                                <td colspan="2"><strong>合计</strong></td>
+                                                <td><strong>20</strong></td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+
+                                <div class="stat-group">
+                                    <h4 class="stat-title">所在网络</h4>
+                                    <table class="data-table">
+                                        <thead>
+                                            <tr>
+                                                <th>序号</th>
+                                                <th>所在网络</th>
+                                                <th>数量</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td>1</td>
+                                                <td>办公</td>
+                                                <td>15</td>
+                                            </tr>
+                                            <tr>
+                                                <td>2</td>
+                                                <td>生产</td>
+                                                <td>20</td>
+                                            </tr>
+                                            <tr class="summary-row">
+                                                <td colspan="2"><strong>合计</strong></td>
+                                                <td><strong>35</strong></td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
     </div>
+
+    <div class="loading-overlay" id="loadingOverlay" style="display: none;">
+        <div class="loading-spinner"></div>
+        <div class="loading-text">加载中...</div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <div class="modal-overlay" id="confirmModal" style="display: none;">
+        <div class="modal-dialog modal-sm">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3 class="modal-title">确认操作</h3>
+                    <button class="modal-close" onclick="closeModal('confirmModal')">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <p id="confirmMessage">您确定要执行此操作吗？</p>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-default" onclick="closeModal('confirmModal')">取消</button>
+                    <button class="btn btn-primary" id="confirmOkBtn">确定</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="../static/js/admin.js"></script>
 </body>
 </html>
