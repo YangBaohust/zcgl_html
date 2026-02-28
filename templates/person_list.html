@@ -1,65 +1,145 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
-    <title>资产管理 - 非服务器</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>资产管理 - 人员管理</title>
     <link rel="stylesheet" href="../static/css/font-awesome.css">
-    <link rel="stylesheet" href="../static/css/server-list.css">
-    <link rel="stylesheet" href="../static/css/person-list.css">
+    <link rel="stylesheet" href="../static/css/common.css">
 </head>
 <body>
     <div class="nav">
-        <div class="nav-left">某某有限公司资产管理</div>
+        <div class="nav-left">
+            <i class="fa fa-cube"></i>
+            某某有限公司资产管理
+        </div>
         <div class="nav-right">
-            <div class="nav-right-name">李日天&nbsp;&nbsp;<i class="fa fa-caret-down" aria-hidden="true"></i>
-            <dl class="nav-right-signout">
-                <dd><a href="person_detail.html">修改密码</a></dd>
-                <dd><a href="login.html">退&nbsp;&nbsp;&nbsp;&nbsp;出</a></dd>
-            </dl>
-                </div>
+            <div class="nav-right-name">
+                李日天&nbsp;&nbsp;<i class="fa fa-caret-down" aria-hidden="true"></i>
+                <dl class="nav-right-signout">
+                    <dd><a href="person_detail.html"><i class="fa fa-key"></i> 修改密码</a></dd>
+                    <dd><a href="login.html"><i class="fa fa-sign-out"></i> 退出登录</a></dd>
+                </dl>
+            </div>
         </div>
     </div>
     <div class="sidebar">
         <ul>
-            <li><a href="index.html"><i class="fa fa-tachometer" aria-hidden="true"></i><span class="">资产概览</span></a></li>
+            <li><a href="index.html"><i class="fa fa-tachometer" aria-hidden="true"></i><span>资产概览</span></a></li>
             <li><a href="server_list.html"><i class="fa fa-table" aria-hidden="true"></i><span>生产服务器</span></a></li>
-            <li><a href="bgserver_list.html"><i class="fa fa-th-large" aria-hidden="true"></i><span class="">办公服务器</span></a></li>
-            <li><a href="nonserver_list.html"><i class="fa fa-bars" aria-hidden="true"></i><span class="">非服务器</span></a></li>
-            <li class="active-li"><a href="person_list.html"><i class="fa fa-user" aria-hidden="true"></i><span class="">人员管理</span></a></li>
-            <li><a href="operater_log.html"><i class="fa fa-book" aria-hidden="true"></i><span class="">日志记录</span></a></li>
+            <li><a href="bgserver_list.html"><i class="fa fa-th-large" aria-hidden="true"></i><span>办公服务器</span></a></li>
+            <li><a href="nonserver_list.html"><i class="fa fa-bars" aria-hidden="true"></i><span>非服务器</span></a></li>
+            <li class="active-li"><a href="person_list.html"><i class="fa fa-user" aria-hidden="true"></i><span>人员管理</span></a></li>
+            <li><a href="operater_log.html"><i class="fa fa-book" aria-hidden="true"></i><span>日志记录</span></a></li>
         </ul>
     </div>
     <div class="wrapper">
         <div class="content">
-            <p>人员列表</p>
-            <button class="button-insert" id="btn_person_add">添加人员</button>
-            <br/><br/>
-            <table class="table-list">
-                <thead>
-                    <tr>
-                        <th>序号</th>
-                        <th>姓名</th>
-                        <th>部门</th>
-                        <th>管理员</th>
-                    </tr>
-                </thead>
-                <tbody>
-                <tr>
-                    <td>1</td>
-                    <td><a href="person_detail.html">李日天</a></td>
-                    <td>信息技术部</td>
-                    <td>是</td>
-                </tr>
-            </tbody>
-            </table>
+            <div class="page-header">
+                <div class="page-title">
+                    <i class="fa fa-user"></i>
+                    人员列表
+                </div>
+                <div class="page-actions">
+                    <div class="search-box">
+                        <form action="" method="get">
+                            <input type="text" name="search" value="" placeholder="搜索姓名、部门...">
+                            <button type="submit">
+                                <i class="fa fa-search" aria-hidden="true"></i>
+                            </button>
+                        </form>
+                    </div>
+                    <button class="btn btn-success" id="btn_person_add">
+                        <i class="fa fa-plus"></i> 添加人员
+                    </button>
+                </div>
+            </div>
+
+            <div class="table-container">
+                <table class="table-list">
+                    <thead>
+                        <tr>
+                            <th>序号</th>
+                            <th>姓名</th>
+                            <th>部门</th>
+                            <th>管理员</th>
+                            <th>操作</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>1</td>
+                            <td><a href="person_detail.html">李日天</a></td>
+                            <td>信息技术部</td>
+                            <td><span class="text-success"><i class="fa fa-check-circle"></i> 是</span></td>
+                            <td>
+                                <a href="person_detail.html" class="btn btn-sm btn-primary">编辑</a>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="pagination-wrapper">
+                <div class="pagination-info">共 <strong>1</strong> 条记录</div>
+                <ul class="pagination">
+                    <li class="disabled"><a href="#"><i class="fa fa-angle-left"></i></a></li>
+                    <li class="active"><a href="#">1</a></li>
+                    <li><a href="#"><i class="fa fa-angle-right"></i></a></li>
+                </ul>
+            </div>
         </div>
     </div>
+
+    <div class="toast-container" id="toastContainer"></div>
+
+    <div class="loading-overlay" id="loadingOverlay" style="display: none;">
+        <div style="text-align: center;">
+            <div class="loading-spinner"></div>
+            <div class="loading-text">加载中...</div>
+        </div>
+    </div>
+
     <script>
         var btn_person_add = document.getElementById("btn_person_add");
-        btn_person_add.onclick = function () {
-            location.href = "person_add.html";
+        btn_person_add.onclick = function() {
+            showLoading();
+            setTimeout(function() {
+                location.href = "person_add.html";
+            }, 300);
+        };
+
+        function showToast(message, type) {
+            var container = document.getElementById('toastContainer');
+            var toast = document.createElement('div');
+            toast.className = 'toast toast-' + type;
+            
+            var iconClass = type === 'success' ? 'fa-check-circle' : 
+                           type === 'error' ? 'fa-times-circle' : 
+                           type === 'warning' ? 'fa-exclamation-circle' : 'fa-info-circle';
+            
+            toast.innerHTML = '<i class="fa ' + iconClass + '"></i>' +
+                '<span class="toast-message">' + message + '</span>' +
+                '<button class="toast-close" onclick="this.parentElement.remove()">' +
+                '<i class="fa fa-times"></i></button>';
+            
+            container.appendChild(toast);
+            
+            setTimeout(function() {
+                toast.style.animation = 'slideIn 0.3s ease reverse';
+                setTimeout(function() {
+                    toast.remove();
+                }, 300);
+            }, 3000);
+        }
+
+        function showLoading() {
+            document.getElementById('loadingOverlay').style.display = 'flex';
+        }
+
+        function hideLoading() {
+            document.getElementById('loadingOverlay').style.display = 'none';
         }
     </script>
-    <!--<script src="../static/js/person.js"></script>-->
 </body>
 </html>

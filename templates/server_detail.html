@@ -1,29 +1,32 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>资产管理 - 生产服务器详情</title>
     <link rel="stylesheet" href="../static/css/font-awesome.css">
-    <link rel="stylesheet" href="../static/css/server-list.css">
-    <link rel="stylesheet" href="../static/css/server-add.css">
-    <link rel="stylesheet" href="../static/css/server-detail.css">
+    <link rel="stylesheet" href="../static/css/common.css">
 </head>
 <body>
     <div class="nav">
-        <div class="nav-left">某某有限公司资产管理</div>
+        <div class="nav-left">
+            <i class="fa fa-cube"></i>
+            某某有限公司资产管理
+        </div>
         <div class="nav-right">
-            <div class="nav-right-name">李日天&nbsp;&nbsp;<i class="fa fa-caret-down" aria-hidden="true"></i>
-            <dl class="nav-right-signout">
-                <dd><a href="person_detail.html">修改密码</a></dd>
-                <dd><a href="login.html">退&nbsp;&nbsp;&nbsp;&nbsp;出</a></dd>
-            </dl>
-                </div>
+            <div class="nav-right-name">
+                李日天&nbsp;&nbsp;<i class="fa fa-caret-down" aria-hidden="true"></i>
+                <dl class="nav-right-signout">
+                    <dd><a href="person_detail.html"><i class="fa fa-key"></i> 修改密码</a></dd>
+                    <dd><a href="login.html"><i class="fa fa-sign-out"></i> 退出登录</a></dd>
+                </dl>
+            </div>
         </div>
     </div>
     <div class="sidebar">
         <ul>
             <li><a href="index.html"><i class="fa fa-tachometer" aria-hidden="true"></i><span>资产概览</span></a></li>
-            <li><a href="server_list.html"><i class="fa fa-table" aria-hidden="true"></i><span>生产服务器</span></a></li>
+            <li class="active-li"><a href="server_list.html"><i class="fa fa-table" aria-hidden="true"></i><span>生产服务器</span></a></li>
             <li><a href="bgserver_list.html"><i class="fa fa-th-large" aria-hidden="true"></i><span>办公服务器</span></a></li>
             <li><a href="nonserver_list.html"><i class="fa fa-bars" aria-hidden="true"></i><span>非服务器</span></a></li>
             <li><a href="person_list.html"><i class="fa fa-user" aria-hidden="true"></i><span>人员管理</span></a></li>
@@ -32,66 +35,185 @@
     </div>
     <div class="wrapper">
         <div class="content">
-            <p class="content-note1">修改生产服务器</p>
-            <p class="content-note2">标注为*为必填项</p>
-            <div style="clear:both"></div>
-            <form class="form-table" action="" method="post">
-                <div class="form-list">
-                    <span>*IP地址</span><input type="text" name="ipaddress" value=""/>
+            <div class="page-header">
+                <div class="page-title">
+                    <i class="fa fa-server"></i>
+                    生产服务器详情
                 </div>
-                <div class="form-list">
-                    <span>资产类型</span><input type="text" name="zctype" value=""/>
+                <div class="page-actions">
+                    <button class="btn btn-default" onclick="btn_cancel()">
+                        <i class="fa fa-arrow-left"></i> 返回列表
+                    </button>
                 </div>
-                <div class="form-list">
-                    <span>功能描述</span><input type="text" name="desc" value=""/>
+            </div>
+
+            <div class="detail-container">
+                <div class="detail-section">
+                    <div class="detail-header">
+                        <i class="fa fa-info-circle"></i> 基本信息
+                    </div>
+                    <div class="detail-body">
+                        <div class="detail-row">
+                            <div class="detail-label">IP地址</div>
+                            <div class="detail-value">192.168.0.1</div>
+                        </div>
+                        <div class="detail-row">
+                            <div class="detail-label">资产类型</div>
+                            <div class="detail-value">服务器</div>
+                        </div>
+                        <div class="detail-row">
+                            <div class="detail-label">功能描述</div>
+                            <div class="detail-value">fadb数据库</div>
+                        </div>
+                    </div>
                 </div>
-                <div class="form-list">
-                    <span>服务器类型</span><input type="text" name="servertype" value=""/>
+
+                <div class="detail-section">
+                    <div class="detail-header">
+                        <i class="fa fa-cogs"></i> 系统配置
+                    </div>
+                    <div class="detail-body">
+                        <div class="detail-row">
+                            <div class="detail-label">服务器类型</div>
+                            <div class="detail-value">Linux</div>
+                        </div>
+                        <div class="detail-row">
+                            <div class="detail-label">数据库类型</div>
+                            <div class="detail-value">Oracle</div>
+                        </div>
+                    </div>
                 </div>
-                <div class="form-list">
-                    <span>数据库类型</span><input type="text" name="dbtype" value=""/>
+
+                <div class="detail-section">
+                    <div class="detail-header">
+                        <i class="fa fa-microchip"></i> 设备信息
+                    </div>
+                    <div class="detail-body">
+                        <div class="detail-row">
+                            <div class="detail-label">设备品牌</div>
+                            <div class="detail-value">HP</div>
+                        </div>
+                        <div class="detail-row">
+                            <div class="detail-label">设备型号</div>
+                            <div class="detail-value">ProLiant DL360</div>
+                        </div>
+                        <div class="detail-row">
+                            <div class="detail-label">设备序号</div>
+                            <div class="detail-value">6CU533V39X</div>
+                        </div>
+                        <div class="detail-row">
+                            <div class="detail-label">设备配置</div>
+                            <div class="detail-value">2Xeon/32G/300G</div>
+                        </div>
+                        <div class="detail-row">
+                            <div class="detail-label">保修期</div>
+                            <div class="detail-value">2020/8/24</div>
+                        </div>
+                    </div>
                 </div>
-                <div class="form-list">
-                    <span>设备品牌</span><input type="text" name="brand" value=""/>
+
+                <div class="detail-section">
+                    <div class="detail-header">
+                        <i class="fa fa-sticky-note"></i> 备注信息
+                    </div>
+                    <div class="detail-body">
+                        <div class="detail-row">
+                            <div class="detail-label">备注</div>
+                            <div class="detail-value">闲置</div>
+                        </div>
+                    </div>
                 </div>
-                <div class="form-list">
-                    <span>设备型号</span><input type="text" name="zcmodel" value=""/>
+
+                <div class="form-actions">
+                    <button class="btn btn-primary" onclick="btn_edit()">
+                        <i class="fa fa-edit"></i> 编辑
+                    </button>
+                    <button class="btn btn-danger" onclick="btn_delete()">
+                        <i class="fa fa-trash"></i> 删除
+                    </button>
+                    <button class="btn btn-default" onclick="btn_cancel()">
+                        <i class="fa fa-times"></i> 取消
+                    </button>
                 </div>
-                <div class="form-list">
-                    <span>设备序号</span><input type="text" name="zcnumber" value=""/>
-                </div>
-                <div class="form-list">
-                    <span>设备配置</span><input type="text" name="zcpz" value=""/>
-                </div>
-                <div class="form-list">
-                    <span>保修期</span><input type="text" name="guartime" value=""/>
-                </div>
-                <div class="form-list">
-                    <span>备注</span><input type="text" name="comment" value=""/>
-                </div>
-                <!--<div class="error">输入有误，请检查！</div>-->
-                <div style="clear:both"></div>
-                <div class="form-list">
-                    <input class="form-button" type="submit" value="保存"/>
-                </div>
-                <div class="form-list">
-                     <button class="form-button" type="button" onclick="btn_cancel()">取消</button>
-                </div>
-                <div class="form-list">
-                     <button class="form-button form-button-del" type="button" onclick="btn_delete()">删除</button>
-                </div>
-            </form>
+            </div>
         </div>
     </div>
+
+    <div class="toast-container" id="toastContainer"></div>
+
+    <div class="modal-overlay" id="confirmModal" style="display: none;">
+        <div class="modal">
+            <div class="modal-header">
+                <span class="modal-title">确认删除</span>
+                <button class="modal-close" onclick="closeModal()">
+                    <i class="fa fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body confirm">
+                <i class="fa fa-exclamation-triangle warning-icon"></i>
+                <span>确定要删除此服务器信息吗？此操作不可恢复。</span>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-default" onclick="closeModal()">取消</button>
+                <button class="btn btn-danger" id="confirmDeleteBtn">确认删除</button>
+            </div>
+        </div>
+    </div>
+
     <script>
         function btn_cancel() {
             location.href = "server_list.html";
-        };
+        }
+
+        function btn_edit() {
+            showToast('正在跳转编辑页面...', 'info');
+        }
 
         function btn_delete() {
-            location.href = "server_list.html";
+            document.getElementById('confirmModal').style.display = 'flex';
+        }
+
+        function closeModal() {
+            document.getElementById('confirmModal').style.display = 'none';
+        }
+
+        document.getElementById('confirmDeleteBtn').onclick = function() {
+            closeModal();
+            showToast('删除成功', 'success');
+            setTimeout(function() {
+                location.href = "server_list.html";
+            }, 1000);
+        };
+
+        document.getElementById('confirmModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeModal();
+            }
+        });
+
+        function showToast(message, type) {
+            var container = document.getElementById('toastContainer');
+            var toast = document.createElement('div');
+            toast.className = 'toast toast-' + type;
+            
+            var iconClass = type === 'success' ? 'fa-check-circle' : 
+                           type === 'error' ? 'fa-times-circle' : 
+                           type === 'warning' ? 'fa-exclamation-circle' : 'fa-info-circle';
+            
+            toast.innerHTML = '<i class="fa ' + iconClass + '"></i>' +
+                '<span class="toast-message">' + message + '</span>' +
+                '<button class="toast-close" onclick="this.parentElement.remove()">' +
+                '<i class="fa fa-times"></i></button>';
+            
+            container.appendChild(toast);
+            
+            setTimeout(function() {
+                toast.style.animation = 'slideIn 0.3s ease reverse';
+                setTimeout(function() {
+                    toast.remove();
+                }, 300);
+            }, 3000);
         }
     </script>
-    <!--<script src="../static/js/server.js"></script>-->
 </body>
 </html>
