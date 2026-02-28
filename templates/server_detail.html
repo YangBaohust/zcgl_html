@@ -1,97 +1,487 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>资产管理 - 生产服务器详情</title>
     <link rel="stylesheet" href="../static/css/font-awesome.css">
-    <link rel="stylesheet" href="../static/css/server-list.css">
-    <link rel="stylesheet" href="../static/css/server-add.css">
-    <link rel="stylesheet" href="../static/css/server-detail.css">
+    <link rel="stylesheet" href="../static/css/common.css">
+    <style>
+        .detail-container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        .detail-card {
+            background: #fafafa;
+            border-radius: var(--border-radius);
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .detail-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 16px;
+            border-bottom: 2px solid var(--primary-color);
+        }
+        
+        .detail-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .detail-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+        
+        .status-active {
+            background: #f6ffed;
+            color: #52c41a;
+        }
+        
+        .status-inactive {
+            background: #f5f5f5;
+            color: #8c8c8c;
+        }
+        
+        .detail-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 16px 32px;
+        }
+        
+        .detail-item {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+        
+        .detail-item-label {
+            color: var(--text-muted);
+            font-size: 13px;
+        }
+        
+        .detail-item-value {
+            color: var(--text-primary);
+            font-size: 14px;
+            font-weight: 500;
+            word-break: break-all;
+        }
+        
+        .detail-item-value.empty {
+            color: var(--text-muted);
+            font-style: italic;
+        }
+        
+        .edit-section {
+            display: none;
+        }
+        
+        .edit-section.active {
+            display: block;
+        }
+        
+        .view-section {
+            display: block;
+        }
+        
+        .view-section.hidden {
+            display: none;
+        }
+        
+        .action-bar {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+    </style>
 </head>
 <body>
+    <!-- 顶部导航 -->
     <div class="nav">
         <div class="nav-left">某某有限公司资产管理</div>
         <div class="nav-right">
-            <div class="nav-right-name">李日天&nbsp;&nbsp;<i class="fa fa-caret-down" aria-hidden="true"></i>
-            <dl class="nav-right-signout">
-                <dd><a href="person_detail.html">修改密码</a></dd>
-                <dd><a href="login.html">退&nbsp;&nbsp;&nbsp;&nbsp;出</a></dd>
-            </dl>
-                </div>
+            <div class="nav-right-name">
+                <i class="fa fa-user-circle"></i>
+                <span>李日天</span>
+                <i class="fa fa-caret-down"></i>
+                <dl class="nav-right-signout">
+                    <dd><a href="person_detail.html"><i class="fa fa-key"></i> 修改密码</a></dd>
+                    <dd><a href="login.html"><i class="fa fa-sign-out"></i> 退出登录</a></dd>
+                </dl>
+            </div>
         </div>
     </div>
+    
+    <!-- 侧边栏 -->
     <div class="sidebar">
         <ul>
-            <li><a href="index.html"><i class="fa fa-tachometer" aria-hidden="true"></i><span>资产概览</span></a></li>
-            <li><a href="server_list.html"><i class="fa fa-table" aria-hidden="true"></i><span>生产服务器</span></a></li>
-            <li><a href="bgserver_list.html"><i class="fa fa-th-large" aria-hidden="true"></i><span>办公服务器</span></a></li>
-            <li><a href="nonserver_list.html"><i class="fa fa-bars" aria-hidden="true"></i><span>非服务器</span></a></li>
-            <li><a href="person_list.html"><i class="fa fa-user" aria-hidden="true"></i><span>人员管理</span></a></li>
-            <li><a href="operater_log.html"><i class="fa fa-book" aria-hidden="true"></i><span>日志记录</span></a></li>
+            <li>
+                <a href="index.html">
+                    <i class="fa fa-tachometer"></i>
+                    <span>资产概览</span>
+                </a>
+            </li>
+            <li class="active-li">
+                <a href="server_list.html">
+                    <i class="fa fa-server"></i>
+                    <span>生产服务器</span>
+                </a>
+            </li>
+            <li>
+                <a href="bgserver_list.html">
+                    <i class="fa fa-desktop"></i>
+                    <span>办公服务器</span>
+                </a>
+            </li>
+            <li>
+                <a href="nonserver_list.html">
+                    <i class="fa fa-cube"></i>
+                    <span>非服务器</span>
+                </a>
+            </li>
+            <li>
+                <a href="person_list.html">
+                    <i class="fa fa-users"></i>
+                    <span>人员管理</span>
+                </a>
+            </li>
+            <li>
+                <a href="operater_log.html">
+                    <i class="fa fa-history"></i>
+                    <span>日志记录</span>
+                </a>
+            </li>
         </ul>
     </div>
+    
+    <!-- 主内容区 -->
     <div class="wrapper">
         <div class="content">
-            <p class="content-note1">修改生产服务器</p>
-            <p class="content-note2">标注为*为必填项</p>
-            <div style="clear:both"></div>
-            <form class="form-table" action="" method="post">
-                <div class="form-list">
-                    <span>*IP地址</span><input type="text" name="ipaddress" value=""/>
+            <div class="page-header">
+                <h1 class="page-title">服务器详情</h1>
+                <p class="page-subtitle">查看和管理服务器资产详细信息</p>
+            </div>
+            
+            <div class="detail-container">
+                <!-- 操作按钮 -->
+                <div class="action-bar">
+                    <button class="btn btn-primary" id="btnEdit" onclick="toggleEdit(true)">
+                        <i class="fa fa-edit"></i> 编辑
+                    </button>
+                    <button class="btn btn-danger" id="btnDelete" onclick="handleDelete()">
+                        <i class="fa fa-trash"></i> 删除
+                    </button>
+                    <button class="btn btn-default" onclick="goBack()">
+                        <i class="fa fa-arrow-left"></i> 返回列表
+                    </button>
                 </div>
-                <div class="form-list">
-                    <span>资产类型</span><input type="text" name="zctype" value=""/>
+                
+                <!-- 查看模式 -->
+                <div class="view-section" id="viewSection">
+                    <!-- 基本信息 -->
+                    <div class="detail-card">
+                        <div class="detail-header">
+                            <div class="detail-title">
+                                <i class="fa fa-info-circle text-primary"></i> 基本信息
+                            </div>
+                            <span class="detail-status status-active">
+                                <i class="fa fa-check-circle"></i> 运行中
+                            </span>
+                        </div>
+                        <div class="detail-grid">
+                            <div class="detail-item">
+                                <span class="detail-item-label">IP地址</span>
+                                <span class="detail-item-value">192.168.0.1</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-item-label">资产类型</span>
+                                <span class="detail-item-value">服务器</span>
+                            </div>
+                            <div class="detail-item" style="grid-column: span 2;">
+                                <span class="detail-item-label">功能描述</span>
+                                <span class="detail-item-value">fadb数据库主服务器，负责核心业务数据存储</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 系统信息 -->
+                    <div class="detail-card">
+                        <div class="detail-header">
+                            <div class="detail-title">
+                                <i class="fa fa-cog text-success"></i> 系统信息
+                            </div>
+                        </div>
+                        <div class="detail-grid">
+                            <div class="detail-item">
+                                <span class="detail-item-label">服务器类型</span>
+                                <span class="detail-item-value"><i class="fa fa-linux"></i> Linux</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-item-label">数据库类型</span>
+                                <span class="detail-item-value">Oracle 19c</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 硬件信息 -->
+                    <div class="detail-card">
+                        <div class="detail-header">
+                            <div class="detail-title">
+                                <i class="fa fa-server text-warning"></i> 硬件信息
+                            </div>
+                        </div>
+                        <div class="detail-grid">
+                            <div class="detail-item">
+                                <span class="detail-item-label">设备品牌</span>
+                                <span class="detail-item-value">HP</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-item-label">设备型号</span>
+                                <span class="detail-item-value">ProLiant DL360 Gen10</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-item-label">设备序号</span>
+                                <span class="detail-item-value">6CU533V39X</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-item-label">设备配置</span>
+                                <span class="detail-item-value">2×Intel Xeon Gold 5218 / 32GB DDR4 / 300GB SAS</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 其他信息 -->
+                    <div class="detail-card">
+                        <div class="detail-header">
+                            <div class="detail-title">
+                                <i class="fa fa-clipboard text-info"></i> 其他信息
+                            </div>
+                        </div>
+                        <div class="detail-grid">
+                            <div class="detail-item">
+                                <span class="detail-item-label">保修期</span>
+                                <span class="detail-item-value">2020/8/24</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-item-label">创建时间</span>
+                                <span class="detail-item-value">2019-07-16 14:30:00</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-item-label">更新时间</span>
+                                <span class="detail-item-value">2024-01-15 09:20:15</span>
+                            </div>
+                            <div class="detail-item" style="grid-column: span 2;">
+                                <span class="detail-item-label">备注</span>
+                                <span class="detail-item-value">闲置备用，待分配</span>
+                            </div>
+                        </div>
+                    </div>
                 </div>
-                <div class="form-list">
-                    <span>功能描述</span><input type="text" name="desc" value=""/>
+                
+                <!-- 编辑模式 -->
+                <div class="edit-section" id="editSection">
+                    <form id="editForm">
+                        <!-- 基本信息 -->
+                        <div class="form-section">
+                            <div class="form-section-title">基本信息</div>
+                            <div class="form-row">
+                                <div class="form-item">
+                                    <label class="form-item-label">
+                                        <span class="required">*</span>IP地址
+                                    </label>
+                                    <input type="text" class="form-input" name="ipaddress" value="192.168.0.1">
+                                </div>
+                                <div class="form-item">
+                                    <label class="form-item-label">资产类型</label>
+                                    <select class="form-select" name="zctype">
+                                        <option value="">请选择</option>
+                                        <option value="服务器" selected>服务器</option>
+                                        <option value="网关">网关</option>
+                                        <option value="负载均衡">负载均衡</option>
+                                        <option value="存储设备">存储设备</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-item" style="flex: 2;">
+                                    <label class="form-item-label">功能描述</label>
+                                    <input type="text" class="form-input" name="desc" value="fadb数据库主服务器，负责核心业务数据存储">
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- 系统信息 -->
+                        <div class="form-section">
+                            <div class="form-section-title">系统信息</div>
+                            <div class="form-row">
+                                <div class="form-item">
+                                    <label class="form-item-label">服务器类型</label>
+                                    <select class="form-select" name="servertype">
+                                        <option value="">请选择</option>
+                                        <option value="Linux" selected>Linux</option>
+                                        <option value="Windows">Windows</option>
+                                        <option value="Unix">Unix</option>
+                                        <option value="其他">其他</option>
+                                    </select>
+                                </div>
+                                <div class="form-item">
+                                    <label class="form-item-label">数据库类型</label>
+                                    <select class="form-select" name="dbtype">
+                                        <option value="">请选择</option>
+                                        <option value="Oracle" selected>Oracle</option>
+                                        <option value="MySQL">MySQL</option>
+                                        <option value="PostgreSQL">PostgreSQL</option>
+                                        <option value="SQL Server">SQL Server</option>
+                                        <option value="MongoDB">MongoDB</option>
+                                        <option value="无">无</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- 硬件信息 -->
+                        <div class="form-section">
+                            <div class="form-section-title">硬件信息</div>
+                            <div class="form-row">
+                                <div class="form-item">
+                                    <label class="form-item-label">设备品牌</label>
+                                    <select class="form-select" name="brand">
+                                        <option value="">请选择</option>
+                                        <option value="HP" selected>HP</option>
+                                        <option value="Dell">Dell</option>
+                                        <option value="IBM">IBM</option>
+                                        <option value="华为">华为</option>
+                                        <option value="联想">联想</option>
+                                        <option value="浪潮">浪潮</option>
+                                    </select>
+                                </div>
+                                <div class="form-item">
+                                    <label class="form-item-label">设备型号</label>
+                                    <input type="text" class="form-input" name="zcmodel" value="ProLiant DL360 Gen10">
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-item">
+                                    <label class="form-item-label">设备序号</label>
+                                    <input type="text" class="form-input" name="zcnumber" value="6CU533V39X">
+                                </div>
+                                <div class="form-item">
+                                    <label class="form-item-label">设备配置</label>
+                                    <input type="text" class="form-input" name="zcpz" value="2×Intel Xeon Gold 5218 / 32GB DDR4 / 300GB SAS">
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- 其他信息 -->
+                        <div class="form-section">
+                            <div class="form-section-title">其他信息</div>
+                            <div class="form-row">
+                                <div class="form-item">
+                                    <label class="form-item-label">保修期</label>
+                                    <input type="date" class="form-input" name="guartime" value="2020-08-24">
+                                </div>
+                                <div class="form-item">
+                                    <label class="form-item-label">备注</label>
+                                    <input type="text" class="form-input" name="comment" value="闲置备用，待分配">
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- 操作按钮 -->
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fa fa-save"></i> 保存修改
+                            </button>
+                            <button type="button" class="btn btn-default" onclick="toggleEdit(false)">
+                                <i class="fa fa-times"></i> 取消
+                            </button>
+                        </div>
+                    </form>
                 </div>
-                <div class="form-list">
-                    <span>服务器类型</span><input type="text" name="servertype" value=""/>
-                </div>
-                <div class="form-list">
-                    <span>数据库类型</span><input type="text" name="dbtype" value=""/>
-                </div>
-                <div class="form-list">
-                    <span>设备品牌</span><input type="text" name="brand" value=""/>
-                </div>
-                <div class="form-list">
-                    <span>设备型号</span><input type="text" name="zcmodel" value=""/>
-                </div>
-                <div class="form-list">
-                    <span>设备序号</span><input type="text" name="zcnumber" value=""/>
-                </div>
-                <div class="form-list">
-                    <span>设备配置</span><input type="text" name="zcpz" value=""/>
-                </div>
-                <div class="form-list">
-                    <span>保修期</span><input type="text" name="guartime" value=""/>
-                </div>
-                <div class="form-list">
-                    <span>备注</span><input type="text" name="comment" value=""/>
-                </div>
-                <!--<div class="error">输入有误，请检查！</div>-->
-                <div style="clear:both"></div>
-                <div class="form-list">
-                    <input class="form-button" type="submit" value="保存"/>
-                </div>
-                <div class="form-list">
-                     <button class="form-button" type="button" onclick="btn_cancel()">取消</button>
-                </div>
-                <div class="form-list">
-                     <button class="form-button form-button-del" type="button" onclick="btn_delete()">删除</button>
-                </div>
-            </form>
+            </div>
         </div>
     </div>
+    
+    <script src="../static/js/common.js"></script>
     <script>
-        function btn_cancel() {
-            location.href = "server_list.html";
-        };
-
-        function btn_delete() {
-            location.href = "server_list.html";
+        // 切换编辑/查看模式
+        function toggleEdit(isEdit) {
+            const viewSection = document.getElementById('viewSection');
+            const editSection = document.getElementById('editSection');
+            const btnEdit = document.getElementById('btnEdit');
+            const btnDelete = document.getElementById('btnDelete');
+            
+            if (isEdit) {
+                viewSection.classList.add('hidden');
+                editSection.classList.add('active');
+                btnEdit.style.display = 'none';
+                btnDelete.style.display = 'none';
+            } else {
+                viewSection.classList.remove('hidden');
+                editSection.classList.remove('active');
+                btnEdit.style.display = 'inline-flex';
+                btnDelete.style.display = 'inline-flex';
+            }
         }
+        
+        // 返回列表
+        function goBack() {
+            location.href = 'server_list.html';
+        }
+        
+        // 删除操作
+        function handleDelete() {
+            Modal.confirm({
+                title: '确认删除',
+                content: '确定要删除这台服务器吗？此操作不可恢复。',
+                onOk: function() {
+                    Toast.success('删除成功');
+                    setTimeout(function() {
+                        location.href = 'server_list.html';
+                    }, 1500);
+                }
+            });
+        }
+        
+        // 表单提交
+        document.getElementById('editForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const rules = {
+                ipaddress: [
+                    { type: 'required', message: '请输入IP地址' },
+                    { type: 'ip', message: '请输入正确的IP地址格式' }
+                ]
+            };
+            
+            const result = FormValidator.validate(this, rules);
+            
+            if (result.isValid) {
+                Loading.show('正在保存...');
+                
+                setTimeout(function() {
+                    Loading.hide();
+                    Toast.success('修改成功');
+                    toggleEdit(false);
+                }, 1000);
+            } else {
+                Toast.error('请检查表单填写是否正确', '验证失败');
+            }
+        });
     </script>
-    <!--<script src="../static/js/server.js"></script>-->
 </body>
 </html>

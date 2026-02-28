@@ -1,103 +1,270 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
-    <title>资产管理 - 非服务器</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>资产管理 - 非服务器资产</title>
     <link rel="stylesheet" href="../static/css/font-awesome.css">
-    <link rel="stylesheet" href="../static/css/server-list.css">
+    <link rel="stylesheet" href="../static/css/common.css">
+    <style>
+        .badge {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+        
+        .badge-purple {
+            background: #f9f0ff;
+            color: #722ed1;
+        }
+        
+        .badge-cyan {
+            background: #e6fffb;
+            color: #13c2c2;
+        }
+        
+        .badge-orange {
+            background: #fff7e6;
+            color: #fa8c16;
+        }
+        
+        .table-list td .btn {
+            margin-right: 4px;
+        }
+        
+        .table-list td .btn:last-child {
+            margin-right: 0;
+        }
+    </style>
 </head>
 <body>
+    <!-- 顶部导航 -->
     <div class="nav">
         <div class="nav-left">某某有限公司资产管理</div>
         <div class="nav-right">
-            <div class="nav-right-name">李日天&nbsp;&nbsp;<i class="fa fa-caret-down" aria-hidden="true"></i>
-            <dl class="nav-right-signout">
-                <dd><a href="person_detail.html">修改密码</a></dd>
-                <dd><a href="login.html">退&nbsp;&nbsp;&nbsp;&nbsp;出</a></dd>
-            </dl>
-                </div>
+            <div class="nav-right-name">
+                <i class="fa fa-user-circle"></i>
+                <span>李日天</span>
+                <i class="fa fa-caret-down"></i>
+                <dl class="nav-right-signout">
+                    <dd><a href="person_detail.html"><i class="fa fa-key"></i> 修改密码</a></dd>
+                    <dd><a href="login.html"><i class="fa fa-sign-out"></i> 退出登录</a></dd>
+                </dl>
+            </div>
         </div>
     </div>
+    
+    <!-- 侧边栏 -->
     <div class="sidebar">
         <ul>
-            <li><a href="index.html"><i class="fa fa-tachometer" aria-hidden="true"></i><span class="">资产概览</span></a></li>
-            <li><a href="server_list.html"><i class="fa fa-table" aria-hidden="true"></i><span>生产服务器</span></a></li>
-            <li><a href="bgserver_list.html"><i class="fa fa-th-large" aria-hidden="true"></i><span class="">办公服务器</span></a></li>
-            <li class="active-li"><a href="nonserver_list.html"><i class="fa fa-bars" aria-hidden="true"></i><span class="">非服务器</span></a></li>
-            <li><a href="person_list.html"><i class="fa fa-user" aria-hidden="true"></i><span class="">人员管理</span></a></li>
-            <li><a href="operater_log.html"><i class="fa fa-book" aria-hidden="true"></i><span class="">日志记录</span></a></li>
+            <li>
+                <a href="index.html">
+                    <i class="fa fa-tachometer"></i>
+                    <span>资产概览</span>
+                </a>
+            </li>
+            <li>
+                <a href="server_list.html">
+                    <i class="fa fa-server"></i>
+                    <span>生产服务器</span>
+                </a>
+            </li>
+            <li>
+                <a href="bgserver_list.html">
+                    <i class="fa fa-desktop"></i>
+                    <span>办公服务器</span>
+                </a>
+            </li>
+            <li class="active-li">
+                <a href="nonserver_list.html">
+                    <i class="fa fa-cube"></i>
+                    <span>非服务器</span>
+                </a>
+            </li>
+            <li>
+                <a href="person_list.html">
+                    <i class="fa fa-users"></i>
+                    <span>人员管理</span>
+                </a>
+            </li>
+            <li>
+                <a href="operater_log.html">
+                    <i class="fa fa-history"></i>
+                    <span>日志记录</span>
+                </a>
+            </li>
         </ul>
     </div>
+    
+    <!-- 主内容区 -->
     <div class="wrapper">
         <div class="content">
-            <p>非服务器资产列表</p>
-            <div class="form-class">
-                <form>
-                    <input class="form-text" type="text" placeholder="搜索..."/>
-                    <button class="form-submit" type="submit">
-                        <i class='fa fa-search' aria-hidden='true'></i>
-                    </button>
-                </form>
+            <div class="page-header">
+                <h1 class="page-title">非服务器资产列表</h1>
+                <p class="page-subtitle">管理网络设备、存储设备等非服务器类资产</p>
             </div>
-            <button class="button-insert" id="btn_server_add">添加资产</button>
-            <button class="button-insert" id="btn_export_list">导出列表</button>
-            <br/><br/>
-            <table class="table-list">
-                <thead>
-                    <tr>
-                        <th>序号</th>
-                        <th>资产类型</th>
-                        <th>功能描述</th>
-                        <th>设备品牌</th>
-                        <th>设备型号</th>
-                        <th>设备序号</th>
-                        <th>设备配置</th>
-                        <th>管理部门</th>
-                        <th>管理人员</th>
-                        <th>所在网络</th>
-                        <th>备注</th>
-                    </tr>
-                </thead>
-                <tbody>
-                <tr>
-                    <td><a href="nonserver_detail.html">1</a></td>
-                    <td>笔记本</td>
-                    <td>办公用</td>
-                    <td>Lenovo</td>
-                    <td>Thinkpad X250</td>
-                    <td>PC-06V3AX</td>
-                    <td>I5/8G/500G</td>
-                    <td>投资研究部</td>
-                    <td>徐文璐</td>
-                    <td>办公</td>
-                    <td>...</td>
-                </tr>
-            </tbody>
-            </table>
-            <div class="page">
+            
+            <!-- 搜索和操作工具栏 -->
+            <div class="toolbar">
+                <div class="toolbar-left">
+                    <div class="search-form" style="margin-bottom: 0; padding: 0; background: transparent;">
+                        <input type="text" class="form-input" id="searchInput" placeholder="搜索资产名称、位置...">
+                        <button class="btn btn-primary" onclick="handleSearch()">
+                            <i class="fa fa-search"></i> 搜索
+                        </button>
+                        <button class="btn btn-default" onclick="handleReset()">
+                            <i class="fa fa-refresh"></i> 重置
+                        </button>
+                    </div>
+                </div>
+                <div class="toolbar-right">
+                    <button class="btn btn-success" id="btn_nonserver_add">
+                        <i class="fa fa-plus"></i> 添加资产
+                    </button>
+                    <button class="btn btn-default" id="btn_export_list">
+                        <i class="fa fa-download"></i> 导出列表
+                    </button>
+                </div>
+            </div>
+            
+            <!-- 数据表格 -->
+            <div class="table-container">
+                <table class="table-list" id="nonserverTable">
+                    <thead>
+                        <tr>
+                            <th style="width: 60px;">序号</th>
+                            <th>资产名称</th>
+                            <th>资产类型</th>
+                            <th>品牌</th>
+                            <th>型号</th>
+                            <th>序列号</th>
+                            <th>位置</th>
+                            <th>使用人</th>
+                            <th style="width: 100px;">操作</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>1</td>
+                            <td><a href="nonserver_detail.html">核心交换机-01</a></td>
+                            <td><span class="badge badge-purple">交换机</span></td>
+                            <td>华为</td>
+                            <td>S5720-56C-EI</td>
+                            <td>SN123456789</td>
+                            <td>机房A-机柜01</td>
+                            <td>网络组</td>
+                            <td>
+                                <a href="nonserver_detail.html" class="btn btn-sm btn-primary" title="编辑">
+                                    <i class="fa fa-edit"></i> 编辑
+                                </a>
+                                <button class="btn btn-sm btn-danger" onclick="handleDelete(1)" title="删除">
+                                    <i class="fa fa-trash"></i> 删除
+                                </button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>2</td>
+                            <td><a href="#">防火墙-01</a></td>
+                            <td><span class="badge badge-cyan">防火墙</span></td>
+                            <td>H3C</td>
+                            <td>F1000-AK135</td>
+                            <td>SN987654321</td>
+                            <td>机房A-机柜02</td>
+                            <td>安全组</td>
+                            <td>
+                                <a href="nonserver_detail.html" class="btn btn-sm btn-primary" title="编辑">
+                                    <i class="fa fa-edit"></i> 编辑
+                                </a>
+                                <button class="btn btn-sm btn-danger" onclick="handleDelete(2)" title="删除">
+                                    <i class="fa fa-trash"></i> 删除
+                                </button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>3</td>
+                            <td><a href="#">存储阵列-01</a></td>
+                            <td><span class="badge badge-orange">存储设备</span></td>
+                            <td>Dell</td>
+                            <td>PowerVault ME4024</td>
+                            <td>SN456789123</td>
+                            <td>机房B-机柜05</td>
+                            <td>存储组</td>
+                            <td>
+                                <a href="nonserver_detail.html" class="btn btn-sm btn-primary" title="编辑">
+                                    <i class="fa fa-edit"></i> 编辑
+                                </a>
+                                <button class="btn btn-sm btn-danger" onclick="handleDelete(3)" title="删除">
+                                    <i class="fa fa-trash"></i> 删除
+                                </button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <!-- 分页 -->
+            <div class="pagination-wrapper">
+                <span class="pagination-info">共 <strong>28</strong> 条记录，第 <strong>1</strong> / <strong>3</strong> 页</span>
                 <ul class="pagination">
-                    <li><a href="#">&laquo;</a></li>
-                    <li><a href="#">1</a></li>
+                    <li class="disabled"><a href="#"><i class="fa fa-angle-double-left"></i></a></li>
+                    <li class="disabled"><a href="#"><i class="fa fa-angle-left"></i></a></li>
+                    <li class="active"><a href="#">1</a></li>
                     <li><a href="#">2</a></li>
                     <li><a href="#">3</a></li>
-                    <li><a href="#">4</a></li>
-                    <li><a href="#">5</a></li>
-                    <li><a href="#">&raquo;</a></li>
+                    <li><a href="#"><i class="fa fa-angle-right"></i></a></li>
+                    <li><a href="#"><i class="fa fa-angle-double-right"></i></a></li>
                 </ul>
             </div>
         </div>
     </div>
+    
+    <script src="../static/js/common.js"></script>
     <script>
-        var btn_server_add = document.getElementById("btn_server_add");
-        btn_server_add.onclick = function () {
-            location.href = "nonserver_add.html";
-        };
-
-        var btn_export_list = document.getElementById("btn_export_list");
-        btn_export_list.onclick = function() {
-            window.open("../static/source/nonserver_list.xlsx");
+        // 添加资产按钮
+        document.getElementById('btn_nonserver_add').addEventListener('click', function() {
+            window.location.href = 'nonserver_add.html';
+        });
+        
+        // 导出列表按钮
+        document.getElementById('btn_export_list').addEventListener('click', function() {
+            Toast.info('导出功能需要后端支持', '提示');
+        });
+        
+        // 搜索功能
+        function handleSearch() {
+            const keyword = document.getElementById('searchInput').value;
+            if (keyword.trim()) {
+                Toast.success('搜索: ' + keyword);
+            } else {
+                Toast.warning('请输入搜索关键词');
+            }
         }
+        
+        // 重置功能
+        function handleReset() {
+            document.getElementById('searchInput').value = '';
+            Toast.success('已重置搜索条件');
+        }
+        
+        // 删除功能
+        function handleDelete(id) {
+            Modal.confirm({
+                title: '确认删除',
+                content: '确定要删除该资产吗？此操作不可恢复。',
+                onOk: function() {
+                    Toast.success('删除成功');
+                }
+            });
+        }
+        
+        // 回车搜索
+        document.getElementById('searchInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                handleSearch();
+            }
+        });
     </script>
-    <!--<script src="../static/js/nonserver.js"></script>-->
 </body>
 </html>

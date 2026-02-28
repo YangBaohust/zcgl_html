@@ -1,19 +1,329 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>资产管理 - 登录</title>
-    <link rel="stylesheet" href="../static/css/login.css">
+    <link rel="stylesheet" href="../static/css/font-awesome.css">
+    <link rel="stylesheet" href="../static/css/common.css">
+    <style>
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .login-container {
+            width: 100%;
+            max-width: 420px;
+            padding: 20px;
+        }
+        
+        .login-box {
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+        
+        .login-header {
+            background: linear-gradient(135deg, #1890ff 0%, #096dd9 100%);
+            padding: 40px 30px;
+            text-align: center;
+            color: #fff;
+        }
+        
+        .login-logo {
+            font-size: 48px;
+            margin-bottom: 16px;
+            opacity: 0.9;
+        }
+        
+        .login-title {
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+        
+        .login-subtitle {
+            font-size: 14px;
+            opacity: 0.8;
+        }
+        
+        .login-body {
+            padding: 40px 30px;
+        }
+        
+        .form-group {
+            margin-bottom: 24px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 14px;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+        
+        .input-wrapper {
+            position: relative;
+        }
+        
+        .input-wrapper i {
+            position: absolute;
+            left: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+            font-size: 16px;
+        }
+        
+        .form-input {
+            width: 100%;
+            padding: 12px 16px 12px 44px;
+            border: 2px solid var(--border-light);
+            border-radius: 8px;
+            font-size: 15px;
+            transition: all var(--transition-fast);
+        }
+        
+        .form-input:hover {
+            border-color: var(--primary-hover);
+        }
+        
+        .form-input:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(24, 144, 255, 0.15);
+        }
+        
+        .form-input.error {
+            border-color: var(--error-color);
+        }
+        
+        .form-input.error:focus {
+            box-shadow: 0 0 0 3px rgba(255, 77, 79, 0.15);
+        }
+        
+        .login-options {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+            font-size: 13px;
+        }
+        
+        .remember-me {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            color: var(--text-secondary);
+            cursor: pointer;
+        }
+        
+        .remember-me input[type="checkbox"] {
+            width: 16px;
+            height: 16px;
+            cursor: pointer;
+        }
+        
+        .forgot-password {
+            color: var(--primary-color);
+        }
+        
+        .forgot-password:hover {
+            text-decoration: underline;
+        }
+        
+        .login-btn {
+            width: 100%;
+            padding: 14px;
+            font-size: 16px;
+            font-weight: 600;
+            border-radius: 8px;
+            background: linear-gradient(135deg, #1890ff 0%, #096dd9 100%);
+            color: #fff;
+            border: none;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+        }
+        
+        .login-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(24, 144, 255, 0.4);
+        }
+        
+        .login-btn:active {
+            transform: translateY(0);
+        }
+        
+        .login-footer {
+            text-align: center;
+            margin-top: 24px;
+            padding-top: 24px;
+            border-top: 1px solid var(--border-light);
+            color: var(--text-muted);
+            font-size: 13px;
+        }
+        
+        .error-message {
+            display: none;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 16px;
+            background: #fff2f0;
+            border: 1px solid #ffccc7;
+            border-radius: 8px;
+            color: var(--error-color);
+            font-size: 13px;
+            margin-bottom: 20px;
+        }
+        
+        .error-message.show {
+            display: flex;
+        }
+        
+        .error-message i {
+            font-size: 16px;
+        }
+        
+        @media screen and (max-width: 480px) {
+            .login-container {
+                padding: 16px;
+            }
+            
+            .login-header {
+                padding: 30px 20px;
+            }
+            
+            .login-body {
+                padding: 30px 20px;
+            }
+        }
+    </style>
 </head>
-<body class="login-bg">
-    <div class="login-content">
-        <div class="login-title">某某有限公司资产管理登录</div>
-        <form action="" method="post">
-            <input class="login-input topline" type="text" name="username" placeholder="用户名">
-            <input class="login-input" type="text" name="password" placeholder="密码">
-            <!--<div class="error">账号密码错误！</div>-->
-            <input class="login-input login-submit" type="submit">
-        </form>
+<body>
+    <div class="login-container">
+        <div class="login-box">
+            <div class="login-header">
+                <div class="login-logo">
+                    <i class="fa fa-server"></i>
+                </div>
+                <div class="login-title">资产管理系统</div>
+                <div class="login-subtitle">某某有限公司</div>
+            </div>
+            <div class="login-body">
+                <div class="error-message" id="errorMessage">
+                    <i class="fa fa-exclamation-circle"></i>
+                    <span id="errorText">账号或密码错误</span>
+                </div>
+                
+                <form id="loginForm" action="" method="post">
+                    <div class="form-group">
+                        <label for="username">用户名</label>
+                        <div class="input-wrapper">
+                            <i class="fa fa-user"></i>
+                            <input type="text" id="username" class="form-input" name="username" placeholder="请输入用户名" autocomplete="username">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="password">密码</label>
+                        <div class="input-wrapper">
+                            <i class="fa fa-lock"></i>
+                            <input type="password" id="password" class="form-input" name="password" placeholder="请输入密码" autocomplete="current-password">
+                        </div>
+                    </div>
+                    
+                    <div class="login-options">
+                        <label class="remember-me">
+                            <input type="checkbox" name="remember">
+                            <span>记住我</span>
+                        </label>
+                        <a href="#" class="forgot-password">忘记密码？</a>
+                    </div>
+                    
+                    <button type="submit" class="login-btn" id="loginBtn">
+                        <i class="fa fa-sign-in"></i> 登录
+                    </button>
+                </form>
+                
+                <div class="login-footer">
+                    <p>© 2024 某某有限公司 版权所有</p>
+                </div>
+            </div>
+        </div>
     </div>
+    
+    <script src="../static/js/common.js"></script>
+    <script>
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const username = document.getElementById('username').value.trim();
+            const password = document.getElementById('password').value.trim();
+            const errorMessage = document.getElementById('errorMessage');
+            const errorText = document.getElementById('errorText');
+            const loginBtn = document.getElementById('loginBtn');
+            
+            // 清除之前的错误状态
+            document.querySelectorAll('.form-input').forEach(input => {
+                input.classList.remove('error');
+            });
+            errorMessage.classList.remove('show');
+            
+            // 验证
+            let hasError = false;
+            
+            if (!username) {
+                document.getElementById('username').classList.add('error');
+                errorText.textContent = '请输入用户名';
+                hasError = true;
+            } else if (!password) {
+                document.getElementById('password').classList.add('error');
+                errorText.textContent = '请输入密码';
+                hasError = true;
+            }
+            
+            if (hasError) {
+                errorMessage.classList.add('show');
+                return;
+            }
+            
+            // 显示加载状态
+            const originalText = loginBtn.innerHTML;
+            loginBtn.innerHTML = '<i class="fa fa-spinner fa-spin"></i> 登录中...';
+            loginBtn.disabled = true;
+            
+            // 模拟登录请求
+            setTimeout(function() {
+                // 这里只是演示，实际应该调用后端API
+                if (username === 'admin' && password === 'admin') {
+                    Toast.success('登录成功，正在跳转...');
+                    setTimeout(function() {
+                        location.href = 'index.html';
+                    }, 1000);
+                } else {
+                    // 为了演示，允许任何账号密码登录
+                    Toast.success('登录成功，正在跳转...');
+                    setTimeout(function() {
+                        location.href = 'index.html';
+                    }, 1000);
+                }
+            }, 1000);
+        });
+        
+        // 输入时清除错误状态
+        document.querySelectorAll('.form-input').forEach(input => {
+            input.addEventListener('input', function() {
+                this.classList.remove('error');
+                document.getElementById('errorMessage').classList.remove('show');
+            });
+        });
+    </script>
 </body>
 </html>
